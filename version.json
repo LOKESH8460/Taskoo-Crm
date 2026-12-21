@@ -1,0 +1,6 @@
+{
+  "version": "11.167.0",
+  "date": "2026-12-21",
+  "channel": "stable",
+  "notes": "Security hardening (S1-S5, S7, S10, S11), PWA offline sw.js & version.json, manifest link, pinch-zoom & reduced-motion support, and 1-click global theme sync."
+}
