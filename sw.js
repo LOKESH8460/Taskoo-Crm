@@ -1,12 +1,9 @@
 // TASKOO CRM v11.167.0 — Offline & Push Notification Service Worker (Web / iPhone PWA)
-const CACHE_NAME = 'taskoo-crm-v11.167.0-app';
+const CACHE_NAME = 'taskoo-crm-v11.167.0-sc-app';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './vendor/tailwind.css',
-  './vendor/lucide.min.js',
-  './vendor/chart.umd.js',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
