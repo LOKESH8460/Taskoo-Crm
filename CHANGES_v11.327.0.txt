@@ -1,0 +1,11 @@
+TASKOO CRM v11.327.0 — Release Notes (2026-12-24)
+=================================================
+1. 100% SEPARATE & INDEPENDENT PERMISSIONS MATRIX
+   - Removed automatic coupling between View and Create/Edit/Delete/Export
+     inside togglePermission().
+   - Admin can now independently toggle View, Create, Edit, Delete, or
+     Export for any module (Role-wise & User-wise) without View forcing
+     other toggles OFF or other toggles forcing View ON.
+   - Added canOpenModule() so users with any single permitted action
+     (e.g. Create-only, Edit-only, Export-only) can still see and open
+     that module in the sidebar & search.

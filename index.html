@@ -148,7 +148,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 <script id="tk-v112860-clean-upgrade-boot">
-// v11.326.0: Clean-Cache-On-Upgrade Boot Engine (Android APK + Windows Desktop + Web/PWA)
+// v11.330.0: Clean-Cache-On-Upgrade Boot Engine (Android APK + Windows Desktop + Web/PWA)
 (function () {
   const CUR_VER = '11.294.0';
   try {
@@ -304,7 +304,7 @@
 </script>
 
 <style id="taskoo-v112510-z-toast">
-/* TASKOO v11.326.0 Deterministic Z-Index Layering */
+/* TASKOO v11.330.0 Deterministic Z-Index Layering */
 #toast, .toast, #tk-toast, .tk-toast, #toast-box, [id*="toast"] { z-index: 2147483000 !important; }
 #please-wait, #loading-overlay, .loading-overlay { z-index: 2147482500 !important; }
 </style>
@@ -386,7 +386,7 @@
 </script>
 
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0b1120" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -942,26 +942,48 @@ html:not([data-theme="light"]) :is(nav#mobile-nav, .bnp).nav-style-neu .mnav-btn
     @media print { .bp-stack { display: none !important; } }
     #print-area { display: none; }
     @media print {
-      body * { visibility: hidden !important; }
-      #print-area, #print-area * { visibility: visible !important; }
-      #print-area {
+      html, body:not(.cpr-printing):not(.taskoo-pdf-open) {
         display: block !important;
-        position: fixed;
-        inset: 0;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      body:not(.cpr-printing):not(.taskoo-pdf-open) > *:not(#print-area) {
+        display: none !important;
+        visibility: hidden !important;
+      }
+      body:not(.cpr-printing):not(.taskoo-pdf-open) #print-area,
+      body:not(.cpr-printing):not(.taskoo-pdf-open) #print-area * {
+        visibility: visible !important;
+      }
+      body:not(.cpr-printing):not(.taskoo-pdf-open) #print-area {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
         background: #ffffff !important;
         color: #0f172a !important;
-        padding: 20px;
-        z-index: 99999;
+        padding: 0 !important;
+        margin: 0 !important;
       }
-      #print-area table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 12px; }
-      #print-area th, #print-area td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; color: #0f172a !important; }
+      #print-area table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; font-size: 10.5px; margin-top: 8px; }
+      #print-area th, #print-area td { border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; color: #0f172a !important; white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; text-overflow: clip !important; overflow: visible !important; vertical-align: top !important; }
       #print-area th { background: #f1f5f9 !important; font-weight: 700; }
-      /* v11.52: long reports print on many pages: the column names repeat on every page, a row is never cut */
-      #print-area thead { display: table-header-group; } #print-area tfoot { display: table-footer-group; }
-      #print-area tr { page-break-inside: avoid; break-inside: avoid; }
+      /* v11.330.0: Static flow prevents Page 2+ overwrite; column headers repeat cleanly and rows never split */
+      #print-area thead { display: table-header-group !important; }
+      #print-area tfoot { display: table-footer-group !important; }
+      #print-area tr { page-break-inside: avoid !important; break-inside: avoid !important; }
       #print-area .tada-bill th { background: #bfbfbf !important; }
       #print-area .tada-bill table { margin-top: 6px; font-size: 11px; }
-      @page { size: A4; margin: 10mm; }
+      @page { size: A4 landscape; margin: 7mm; }
     }
   
     /* ---- v10 motion: soft page, card, button and popup animations */
@@ -2367,7 +2389,7 @@ nav#mobile-nav.nav-style-dock .mnav-btn.mnav-active::after { display: none; }
 #mobile-nav.nav-anim-magnetic .mnav-btn.mnav-active svg { transform: scale(1.18); }
 #mobile-nav.nav-anim-spring .mnav-btn.mnav-active svg { animation: navSpring .7s cubic-bezier(.28,.84,.42,1); }
 @keyframes navSpring { 0% { transform: translateY(0) scale(1); } 25% { transform: translateY(-12px) scale(1.05, .95); } 45% { transform: translateY(0) scale(1.15, .85); } 65% { transform: translateY(-4px) scale(.95, 1.05); } 100% { transform: none; } }
-#mobile-nav.nav-anim-indicator { position: relative; }
+#mobile-nav.nav-anim-indicator { position: fixed !important; }
 #mobile-nav.nav-anim-indicator .mnav-btn.mnav-active { background: transparent !important; }
 #mobile-nav.nav-anim-indicator .mnav-btn.mnav-active::after { display: none; }
 #mobile-nav.nav-anim-indicator .mnav-btn { position: relative; z-index: 1; }
@@ -3929,7 +3951,7 @@ window._imDel=function(id){
   showToast('Item deleted','info');_imRe();
 };
 window._imExp=function(){
-  // v11.326.0: Allow all users to export Item Master
+  // v11.330.0: Allow all users to export Item Master
   var rows=_imLs(),hd=['Item Name','Item ID','Development (Sample Code)','Create Date','Launch Date','Create By','Time Stamp','Item Type'];
   var csv=[hd.join(',')].concat(rows.map(r=>[r.itemName,r.itemId,r.devCode,r.createDate,r.launchDate,r.createBy,r.timestamp,r.itemType].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(','))).join('\n');
   var _b=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});if(typeof saveBlob==='function')saveBlob(_b,'Item_Master.csv');else{var a=document.createElement('a');var _u=URL.createObjectURL(_b);a.href=_u;a.download='Item_Master.csv';a.click();setTimeout(()=>URL.revokeObjectURL(_u),1500);}
@@ -4290,7 +4312,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </style>
 
 
-<!-- [TASKOO v11.326.0] Enterprise Runtime Shields #12-#15: MutationObserver Anti-Freeze, Passive Scroll, Currency Rounding & Unified Z-Index Hierarchy -->
+<!-- [TASKOO v11.330.0] Enterprise Runtime Shields #12-#15: MutationObserver Anti-Freeze, Passive Scroll, Currency Rounding & Unified Z-Index Hierarchy -->
 <style id="tk-v112630-zindex-hierarchy">
 :root {
   --tk-z-sticky: 100;
@@ -4382,7 +4404,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.326.0] Enterprise Runtime Shields #16-#19: IST Midnight Date, Double-Tap Submit Lock, Safe RegExp, Blob Auto-Revoke & Promise Rejection Boundary -->
+<!-- [TASKOO v11.330.0] Enterprise Runtime Shields #16-#19: IST Midnight Date, Double-Tap Submit Lock, Safe RegExp, Blob Auto-Revoke & Promise Rejection Boundary -->
 <script id="tk-v112640-shields-16-19">
 (function(){
   if (window.__tkShields1619Installed) return;
@@ -4447,7 +4469,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.326.0] Enterprise Runtime Shields #20-#21: Search Input Debounce Helper + Hardware/Media/GPS Auto-Cleanup -->
+<!-- [TASKOO v11.330.0] Enterprise Runtime Shields #20-#21: Search Input Debounce Helper + Hardware/Media/GPS Auto-Cleanup -->
 <script id="tk-v112650-shields-20-21">
 (function(){
   if (window.__tkShields2021Installed) return;
@@ -4504,7 +4526,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.326.0] Enterprise Runtime Shield #22: Mobile Overflow Guard, Dynamic Keypad Enhancer & Safe Attribute JSON -->
+<!-- [TASKOO v11.330.0] Enterprise Runtime Shield #22: Mobile Overflow Guard, Dynamic Keypad Enhancer & Safe Attribute JSON -->
 <style id="tk-v112660-mobile-overflow-guard">
 @media (max-width: 640px) {
   html, body { max-width: 100vw; overflow-x: hidden; }
@@ -4545,7 +4567,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.326.0] Enterprise Runtime Shield #23: Safe JSON Parse, Zero-NaN Math, Safe Popup Open & Dynamic Indian FY -->
+<!-- [TASKOO v11.330.0] Enterprise Runtime Shield #23: Safe JSON Parse, Zero-NaN Math, Safe Popup Open & Dynamic Indian FY -->
 <script id="tk-v112670-shield-23">
 (function(){
   if (window.__tkShield23Installed) return;
@@ -4578,7 +4600,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
     return startY + '-' + String((startY + 1) % 100).padStart(2, '0');
   };
 
-  // Popup-blocker-safe single-tab external link helper (v11.326.0: never opens 2 tabs, never replaces CRM app)
+  // Popup-blocker-safe single-tab external link helper (v11.330.0: never opens 2 tabs, never replaces CRM app)
   window.tkSafeOpen = function(url, target) {
     try {
       if (!url) return null;
@@ -4603,7 +4625,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.326.0] Enterprise Runtime Shield #24: CSS Var Fallbacks & IndexedDB Emergency Fallback Recovery -->
+<!-- [TASKOO v11.330.0] Enterprise Runtime Shield #24: CSS Var Fallbacks & IndexedDB Emergency Fallback Recovery -->
 <style id="tk-v112680-css-fallbacks">
 :root {
   --card: var(--surface, #ffffff);
@@ -4984,7 +5006,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </style>
 
 <style id="tk-minimal-forms-v113120">
-/* v11.326.0: Ultra-Clean Minimal & Uniform Forms — ONLY "Save" & "Cancel" + Header Username Only */
+/* v11.330.0: Ultra-Clean Minimal & Uniform Forms — ONLY "Save" & "Cancel" + Header Username Only */
 .below-save-user-strip { display: none !important; }
 
 .tk-hdr-profile-wrap {
@@ -6080,7 +6102,7 @@ function copyTextSafe(txt, okMsg) {
     fallback();
   }
 }
-const APP_VERSION = '11.326.0'; // keep equal to Code.gs APP_BACKEND_VERSION and the APK versionName
+const APP_VERSION = '11.330.0'; // keep equal to Code.gs APP_BACKEND_VERSION and the APK versionName
 function appPlatform() {
   // v11.30: the iPhone app (WKWebView shell) loads this same web app; its bridge also answers to AndroidBridge.
   if (/AmbikaCRM-iOS/.test(navigator.userAgent)) return 'ios';
@@ -6312,7 +6334,7 @@ async function runAppUpdate() {
     openExternal(toDirectDownloadUrl(r && r.exeUrl));
     return;
   }
-  // v11.326.0: Permanent Web/Browser Hard Cache-Busting Update (unregisters stale SW + clears ALL caches + bypasses HTTP cache)
+  // v11.330.0: Permanent Web/Browser Hard Cache-Busting Update (unregisters stale SW + clears ALL caches + bypasses HTTP cache)
   if (typeof window._tkForceWebHardUpdate === 'function') {
     return window._tkForceWebHardUpdate(r && r.version);
   }
@@ -6873,7 +6895,7 @@ function tblSwapCols(tbl, fromIdx, toIdx) {
     else tr.insertBefore(moving, cells[toIdx]);
   });
 }
-// v11.326.0: UNIVERSAL SAVE PASSWORD GATE (Today's Date in YYMMDD format)
+// v11.330.0: UNIVERSAL SAVE PASSWORD GATE (Today's Date in YYMMDD format)
 window.tkExpectedSavePassword = function () {
   const iso = (typeof getTodayISO === 'function')
     ? getTodayISO()
@@ -6951,7 +6973,7 @@ window.tkVerifySavePassword = function (actionLabel, onSuccess) {
 };
 
 
-// v11.326.0: UNIVERSAL COLUMN RESIZE SAVE, CLOUD BACKUP & AUTO-APPLY ENGINE (ALL REPORTS + DESKTOP + ALL USERS)
+// v11.330.0: UNIVERSAL COLUMN RESIZE SAVE, CLOUD BACKUP & AUTO-APPLY ENGINE (ALL REPORTS + DESKTOP + ALL USERS)
 window._tkCleanColLabel = function(th, idx) {
   if (!th) return 'Col ' + (Number(idx || 0) + 1);
   if (th.dataset && th.dataset.colLabel && th.dataset.colLabel.trim()) return th.dataset.colLabel.trim();
@@ -7173,7 +7195,7 @@ function tblSaveState(tbl, key) {
   state.tableCols[key] = { order, hidden, orderLabels, hiddenLabels, widths, updatedAt: Date.now() };
   saveState();
 }
-// v11.326.0: DIRECT VERIFIED CLOUD SAVE ENGINE (Flushes Settings_Permissions to Google Sheet + saves Master JSON to Google Drive immediately!)
+// v11.330.0: DIRECT VERIFIED CLOUD SAVE ENGINE (Flushes Settings_Permissions to Google Sheet + saves Master JSON to Google Drive immediately!)
 window._tkFlushReportFormatToCloudNow = async function(label) {
   const lbl = String(label || 'Report Format');
   if (typeof markSettingEdited === 'function') {
@@ -7314,7 +7336,7 @@ function tblApplySaved(tbl, key) {
   } else if (Array.isArray(pref.hidden)) {
     pref.hidden.forEach(origIdx => tblApplyColVis(tbl, origIdx, false));
   }
-  // v11.326.0: Restore Cloud-saved resized column widths (th + td + maxWidth) for ALL users & Desktop
+  // v11.330.0: Restore Cloud-saved resized column widths (th + td + maxWidth) for ALL users & Desktop
   if (pref.widths && typeof pref.widths === 'object') {
     const ths = Array.from(tbl.querySelectorAll('thead tr:first-child > th'));
     ths.forEach((th, idx) => {
@@ -7604,7 +7626,7 @@ function enhanceAllTables(root, modId) {
             if (typeof tblRebuildMenu === 'function') tblRebuildMenu();
           }
         });
-        // v11.326.0: Right-edge column width resizer handle (saves to Cloud on 💾 Save Report Format)
+        // v11.330.0: Right-edge column width resizer handle (saves to Cloud on 💾 Save Report Format)
         if (!th.querySelector('.tk-col-resizer')) {
           if (!th.style.position) th.style.position = 'relative';
           const rz = document.createElement('span');
@@ -7679,7 +7701,7 @@ function enhanceAllTables(root, modId) {
       countBadge.textContent = n + ' / ' + totalRows;
     });
 
-    // v11.326.0: If report already has a dedicated top filter bar, hide duplicate bottom search input
+    // v11.330.0: If report already has a dedicated top filter bar, hide duplicate bottom search input
     try {
       const _mc = document.getElementById('main-content');
       if (_mc && _mc.querySelector('#ptna-min-filter, #pfr-controls, #cpr-wrap, #gr2-quick-search, #pcr2-quick-search, .taskoo-cpr-bar')) {
@@ -7829,7 +7851,7 @@ function enhanceAllTables(root, modId) {
     det.addEventListener('toggle', () => { if (det.open) tblRebuildMenu(); });
     det.appendChild(sum); det.appendChild(menu);
 
-    // v11.326.0: MERGE top report header action row (Image 2) + table toolbar (Image 3) into ONE SINGLE ROW with ZERO duplicates!
+    // v11.330.0: MERGE top report header action row (Image 2) + table toolbar (Image 3) into ONE SINGLE ROW with ZERO duplicates!
     let _hdrActions = null;
     try {
       const _modScope = tbl.closest('#main-content, #module-root, #app-content, main, section') || host.parentNode;
@@ -7906,7 +7928,7 @@ function enhanceAllTables(root, modId) {
   }
 }
 
-// v11.326.0: Universal Save Report Format helper (works for CRM Person Report, Payment Follow-Up, AND all standard report tables!)
+// v11.330.0: Universal Save Report Format helper (works for CRM Person Report, Payment Follow-Up, AND all standard report tables!)
 window._tkSaveAnyReportFormat = function(tbl, modKey) {
   if (typeof isAdmin === 'function' && !isAdmin()) {
     if (typeof showToast === 'function') showToast('Admin access required to save report format.', 'info');
@@ -8000,8 +8022,8 @@ window._tkSaveAnyReportFormat = function(tbl, modKey) {
   if (typeof window.syncAllLayoutsToDrive === 'function') window.syncAllLayoutsToDrive();
 };
 
-// v11.326.0: Universal All-Report Header Enhancer — guarantees Image-2 options (🎨 Colours, N rows, 💾 Save Report Format, Columns / Drag, PDF, Excel) in ONE SINGLE ROW on EVERY report (including data-no-autobar reports like CRM Person Report, Payment Follow-Up, Sales Ledger, Ageing Analysis, OUT Visit Report, etc.)!
-// v11.326.0: Strict Header Deduplicator — ensures ZERO duplicate Save Report Format / N rows / Colours / Columns buttons
+// v11.330.0: Universal All-Report Header Enhancer — guarantees Image-2 options (🎨 Colours, N rows, 💾 Save Report Format, Columns / Drag, PDF, Excel) in ONE SINGLE ROW on EVERY report (including data-no-autobar reports like CRM Person Report, Payment Follow-Up, Sales Ledger, Ageing Analysis, OUT Visit Report, etc.)!
+// v11.330.0: Strict Header Deduplicator — ensures ZERO duplicate Save Report Format / N rows / Colours / Columns buttons
 window._tkDedupeReportHeader = function(hdrRow) {
   if (!hdrRow) return;
   let seenSave = 0, seenRows = 0, seenColours = 0, seenCols = 0;
@@ -8023,7 +8045,7 @@ window._tkDedupeReportHeader = function(hdrRow) {
   });
 };
 
-// v11.326.0: Universal Production-TNA-Style 2-Row Filter Bar for ALL Reports (From Date, To Date, All Salesperson, All Status, All Party/Category, Search, Clear)
+// v11.330.0: Universal Production-TNA-Style 2-Row Filter Bar for ALL Reports (From Date, To Date, All Salesperson, All Status, All Party/Category, Search, Clear)
 window._tkParseAnyDateISO = function(str) {
   const s = String(str || '').trim();
   if (!s) return '';
@@ -8121,7 +8143,7 @@ window._tkInjectUniversalReportFilterBar = function(root, modId) {
     // Place cleanly right above the table's card wrapper (or overflow container)
     const tableHost = tbl.closest('.glass-card') || tbl.closest('.overflow-x-auto') || tbl;
     if (!tableHost || !tableHost.parentNode) return;
-    // v11.326.0: Never inject inside a multi-column grid container (e.g. xl:grid-cols-12) or when tableHost already has native search/filter controls
+    // v11.330.0: Never inject inside a multi-column grid container (e.g. xl:grid-cols-12) or when tableHost already has native search/filter controls
     const _pCls = String(tableHost.parentNode.className || '');
     if (/\b(?:sm:|md:|lg:|xl:|2xl:)?grid-cols-(?:[2-9]|1[0-2])\b/.test(_pCls)) return;
     const _hostCtrls = Array.from(tableHost.querySelectorAll('input[type="text"], input[type="search"], select')).filter(el => !el.closest('table, .modal, form, [data-ut-bar="1"]'));
@@ -9187,7 +9209,7 @@ function saveState() {
 
   // Proactive IndexedDB offload: keep all large collections (>= 40 rows) in IndexedDB
   // so localStorage stays tiny (< 250 KB) and NEVER hits the 5 MB QuotaExceededError during bulk uploads!
-  // v11.326.0: Offload duplicate fullUiUxBackup from localStorage -> IndexedDB (keeps RAM & Cloud copy intact)
+  // v11.330.0: Offload duplicate fullUiUxBackup from localStorage -> IndexedDB (keeps RAM & Cloud copy intact)
   if (_sideReady && copy.formSettings && typeof copy.formSettings === 'object' && copy.formSettings.fullUiUxBackup) {
     try {
       const _fb = copy.formSettings.fullUiUxBackup;
@@ -9219,7 +9241,7 @@ function saveState() {
 
   let json = JSON.stringify(copy);
 
-  // v11.326.0: Keep localStorage compact (< 450 KB) by spilling big non-core keys to multi-GB IndexedDB
+  // v11.330.0: Keep localStorage compact (< 450 KB) by spilling big non-core keys to multi-GB IndexedDB
   if (_sideReady && json.length > 450000) {
     for (let p = 0; p < 25 && json.length > 450000; p++) {
       let big = null, size = 0;
@@ -9238,7 +9260,7 @@ function saveState() {
 
   for (let tries = 0; ; tries++) {
     try {
-      // v11.326.0: Use raw unswallowed setItem so QuotaExceededError ALWAYS triggers IndexedDB spill!
+      // v11.330.0: Use raw unswallowed setItem so QuotaExceededError ALWAYS triggers IndexedDB spill!
       const _rawSet = window._tkRawSetItem || Storage.prototype.setItem;
       _rawSet.call(localStorage, STORAGE_KEY, json);
       if (sideChanged) {
@@ -9327,6 +9349,9 @@ function canAccess(moduleId, action = 'view') {
     } catch (_) {}
   }
   return permFor(user, moduleId, action);
+}
+function canOpenModule(moduleId) {
+  return canAccess(moduleId, 'view') || canAccess(moduleId, 'create') || canAccess(moduleId, 'edit') || canAccess(moduleId, 'del') || canAccess(moduleId, 'exp');
 }
 // v11.29: ONE rule for the app and for the Permissions screen — what is ticked is what the user gets.
 //  1. Userwise tick, 2. role tick, 3. built-in role default (only for the old modules).
@@ -10276,7 +10301,7 @@ async function exportToExcel(filename, reportTitle, rawRows) {
   } catch (e) { pb.close('Export failed', 'error'); showToast('Export failed: ' + (e.message || e), 'error'); }
 }
 
-// v11.326.0: WYSIWYG Styled Excel Export — exports EXACT visible columns, order, header/row/cell background colours & font colours
+// v11.330.0: WYSIWYG Styled Excel Export — exports EXACT visible columns, order, header/row/cell background colours & font colours
 window.exportTableToStyledExcel = function(tbl, filename, reportTitle) {
   try {
     if (!tbl || !tbl.querySelector) {
@@ -10524,7 +10549,7 @@ window.exportTableToStyledExcel = function(tbl, filename, reportTitle) {
   }
 };
 
-// v11.326.0: Universal Styled Excel helper — prefers live rendered table (exact visible columns + font & cell colours), falls back to exportToExcel
+// v11.330.0: Universal Styled Excel helper — prefers live rendered table (exact visible columns + font & cell colours), falls back to exportToExcel
 window._exportActiveReportTableExcel = function(filename, title, fallbackRows, tableSelector) {
   try {
     const mc = document.getElementById('main-content');
@@ -10550,7 +10575,7 @@ window._exportActiveReportTableExcel = function(filename, title, fallbackRows, t
   return false;
 };
 
-// v11.326.0: UNIVERSAL WYSIWYG EXACT-AS-SCREEN STYLED PDF EXPORTER
+// v11.330.0: UNIVERSAL WYSIWYG EXACT-AS-SCREEN STYLED PDF EXPORTER
 // Captures the LIVE rendered table: exact visible columns only (hidden columns excluded),
 // exact dragged column order, exact resized column widths, exact filtered rows, and exact Admin Report Theme colours!
 window.exportTableToStyledPdf = function(tbl, reportTitle, subtitle) {
@@ -10742,9 +10767,11 @@ window.exportTableToStyledPdf = function(tbl, reportTitle, subtitle) {
         @page { size: A4 landscape; margin: 7mm; }
         .tk-wysiwyg-pdf { font-family: ${fontFam}; color: #0f172a; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         .tk-wysiwyg-pdf * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; box-sizing: border-box; }
-        .tk-wysiwyg-pdf table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: ${baseFs}px; }
-        .tk-wysiwyg-pdf thead { display: table-header-group; }
-        .tk-wysiwyg-pdf tr { page-break-inside: avoid; }
+        .tk-wysiwyg-pdf { position: static !important; width: 100% !important; height: auto !important; overflow: visible !important; }
+        .tk-wysiwyg-pdf table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; font-size: ${baseFs}px; }
+        .tk-wysiwyg-pdf thead { display: table-header-group !important; }
+        .tk-wysiwyg-pdf tbody tr { page-break-inside: avoid !important; break-inside: avoid !important; }
+        .tk-wysiwyg-pdf th, .tk-wysiwyg-pdf td { white-space: normal !important; word-break: break-word !important; overflow-wrap: anywhere !important; overflow: visible !important; text-overflow: clip !important; vertical-align: top !important; }
       </style>
       <div class="tk-wysiwyg-pdf">
         <div style="display:flex;justify-content:space-between;align-items:center;background:${hdrBg};color:${hdrFg};padding:8px 12px;border-radius:6px;margin-bottom:8px;">
@@ -10821,7 +10848,7 @@ function logExportAudit(reportName, fmt, rowCount, filterInfo) {
   } catch (_) {}
 }
 async function printReportPDF(reportTitle, rawRows) {
-  // v11.326.0: First export the EXACT live on-screen report table (dragged columns, hidden columns, resized widths & colours)!
+  // v11.330.0: First export the EXACT live on-screen report table (dragged columns, hidden columns, resized widths & colours)!
   if (typeof window._exportActiveReportTablePdf === 'function' && window._exportActiveReportTablePdf(reportTitle)) {
     return;
   }
@@ -10898,7 +10925,7 @@ async function printReportPDF(reportTitle, rawRows) {
 }
 
 function renderExportBar(reportKey, reportTitle) {
-  // v11.326.0: Show PDF, Excel & CSV export buttons to all logged-in users in every report
+  // v11.330.0: Show PDF, Excel & CSV export buttons to all logged-in users in every report
   return `
     <div class="flex items-center gap-1.5">
       <button type="button" onclick="runReportExport(${jsArg(reportKey)},'pdf',${jsArg(reportTitle)})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold flex items-center gap-1">
@@ -11568,7 +11595,7 @@ function createDevUser(e) {
 }
 
 function runReportExport(key, fmt, title) {
-  // v11.326.0: Allow PDF/Excel/CSV report export for all users
+  // v11.330.0: Allow PDF/Excel/CSV report export for all users
   // v11.52: only the asked report is built (before, every report was built for every export — slow with big data).
   const map = {
     inVisits: () => stdExportRows('IN_Visits', visibleInVisits()),
@@ -12213,7 +12240,7 @@ function renderQuickSearchNow(q) {
   const term = (q || '').trim().toLowerCase();
   if (!term) { box.classList.add('hidden'); return; }
   const partyHits = partyScope().filter(p => [p.partyName, p.erpLedgerName, p.partyId, p.city].some(x => String(x || '').toLowerCase().includes(term))).slice(0, 6);
-  const modHits = getMenuModules().filter(m => !m.hidden && canAccess(m.id, 'view') && m.label.toLowerCase().includes(term)).slice(0, 4);
+  const modHits = getMenuModules().filter(m => !m.hidden && canOpenModule(m.id) && m.label.toLowerCase().includes(term)).slice(0, 4);
   if (!partyHits.length && !modHits.length) {
     box.innerHTML = '<div class="p-2 text-slate-400">No matches found</div>';
     box.classList.remove('hidden');
@@ -12799,7 +12826,7 @@ async function runSyncPass(silent) {
           }
           done.add(q.qid);
         } else if (q.sheet === 'Master_Book' && /Duplicate party exists/i.test(String(r.error || ''))) {
-          // v11.326.0: Party already exists on server (retry/double-tap) -> clear stale duplicate from queue
+          // v11.330.0: Party already exists on server (retry/double-tap) -> clear stale duplicate from queue
           done.add(q.qid);
           synced++;
         } else {
@@ -13117,7 +13144,7 @@ async function pullFromServer(silent = true) {
     if (Array.isArray(st.appReleases)) state.appReleases = st.appReleases;
     if (isValidObj(st.branding) && !keep('branding')) { state.branding = st.branding; try { applyBranding(); } catch (_) {} }
     if (isValidObj(st.uiLook) && !keep('uiLook')) { state.uiLook = st.uiLook; try { applyUiLook(); } catch (_) {} }
-    // v11.326.0: Immediately re-apply ALL Admin theme, classic look, glass, report style & nav layers after Cloud pull
+    // v11.330.0: Immediately re-apply ALL Admin theme, classic look, glass, report style & nav layers after Cloud pull
     try { if (typeof window.taskooEnforceGlobalLook === 'function') window.taskooEnforceGlobalLook(); } catch (_) {}
     try { if (typeof window.applyAdminLook === 'function') window.applyAdminLook(true); } catch (_) {}
     try { if (typeof window.applyReportStyleTheme === 'function') window.applyReportStyleTheme(); } catch (_) {}
@@ -13447,7 +13474,7 @@ function renderSidebar() {
   const nav = document.getElementById('sidebar-nav');
   const groups = {};
   getMenuModules().forEach(m => {
-    if (m.hidden || m.id === 'settings' || !canAccess(m.id, 'view')) return;
+    if (m.hidden || m.id === 'settings' || !canOpenModule(m.id)) return;
     if (!groups[m.group]) groups[m.group] = [];
     groups[m.group].push(m);
   });
@@ -14164,7 +14191,7 @@ function renderCurrentModule() {
   const main = document.getElementById('main-content');
   main.dataset.module = state.currentModule;
   if (!state.session) { main.innerHTML = ''; return; }
-  if (!canAccess(state.currentModule, 'view')) state.currentModule = 'home';
+  if (!canOpenModule(state.currentModule)) state.currentModule = 'home';
   switch (state.currentModule) {
     case 'home': renderHome(main); break;
     case 'dashboard': renderDashboard(main); break;
@@ -16158,7 +16185,7 @@ function ssEnhance(sel) {
 function enhanceLongSelects(root) {
   (root || document).querySelectorAll('select').forEach(s => { try { ssEnhance(s); } catch (e) { /* skip this one */ } });
 }
-// v11.326.0: Zero-hang virtualized select loader for large party/broker lists (keeps DOM <option> count = 1 instead of 8,000+)
+// v11.330.0: Zero-hang virtualized select loader for large party/broker lists (keeps DOM <option> count = 1 instead of 8,000+)
 window._tkSetVirtualSelect = function(sel, items, selectedVal, emptyOptHtml) {
   if (!sel) return;
   const arr = Array.isArray(items) ? items : [];
@@ -17869,7 +17896,7 @@ async function submitInVisit(e) {
     recordAudit('IN_Visits', 'CREATE', rec.inNo, `IN Visit ${rec.inNo} for ${rec.partyName} (${rec.partyId}) — ${rec.timeDistance}`, null, rec);
     saveState();
     if (typeof window._tkHideFormDock === 'function') { try { window._tkHideFormDock(); } catch (_) {} }
-    // v11.326.0: Show smooth animated IN Saved -> OUT Page switch overlay, then switch to OUT Visit
+    // v11.330.0: Show smooth animated IN Saved -> OUT Page switch overlay, then switch to OUT Visit
     (function _showInToOutAnim(partyLabel, cityLabel) {
       try {
         const oldOv = document.getElementById('tk-in-to-out-overlay');
@@ -20161,7 +20188,7 @@ function submitOutVisit(e) {
   if (typeof window._tkHideFormDock === 'function') { try { window._tkHideFormDock(); } catch (_) {} }
   renderSidebar();
   renderCurrentModule();
-  // v11.326.0: Stage 1 Congratulations (5s wait) -> Stage 2 Animated OUT Saved -> IN Page switch
+  // v11.330.0: Stage 1 Congratulations (5s wait) -> Stage 2 Animated OUT Saved -> IN Page switch
   (function _showOutCongratsThenSwitchIn(partyLabel, cityLabel, orderSt, orderQty, mins) {
     try {
       const oldOv = document.getElementById('tk-out-to-in-overlay');
@@ -20890,6 +20917,7 @@ async function submitCrmCall(e) {
     if (isCloud()) { media = await stashMedia(dataUrl, rec.recordingName, 'call_recordings', 'recordingUrl'); if (!media) return; }
   }
   applyStdCols('CRM_Calling', rec);
+  if (!String(rec.remarks || '').trim()) rec.remarks = String(rec.customerComments || rec.conversation || rec.salesPersonComments || rec.crmHeadComment || '').trim();
   state.crmCalls.unshift(rec);
   Object.assign(rec, deviceStamp());
   enqueueSync('CRM_Calling', rec, media);
@@ -21612,7 +21640,7 @@ function renderAllotStatusReportBody(page) {
   }
 }
 function exportAllotStatusReport(fmt) {
-  // v11.326.0: Allow all users to export Allotment Status Report
+  // v11.330.0: Allow all users to export Allotment Status Report
   const ctx = window._allotRepCtx;
   if (!ctx) return;
   const rows = getFilteredAllotReportRows().map(p => ({
@@ -26059,7 +26087,7 @@ function fdSave(mod, id, patch, what) {
   const n = Object.assign({}, all[mod][id] || {}, patch);
   Object.keys(n).forEach(k => { if (n[k] === undefined || n[k] === null) delete n[k]; });
   if (Object.keys(n).length) all[mod][id] = n; else delete all[mod][id];
-  saveState(); /* v11.326.0: manual Save Layout to Cloud button required */
+  saveState(); /* v11.330.0: manual Save Layout to Cloud button required */
   if (what) { fdNote(what); recordAudit('Settings_Permissions', 'FORM_LAYOUT', mod + '.' + id, `${fdLabelOf(mod)}: ${what}`, null, null); }
 }
 function fdMove(mod, id, dir) {
@@ -26070,7 +26098,7 @@ function fdMove(mod, id, dir) {
   const all = (state.formSettings.formLayout = state.formSettings.formLayout || {});
   all[mod] = all[mod] || {};
   list.forEach((fid, k) => { all[mod][fid] = Object.assign({}, all[mod][fid] || {}, { order: k + 1 }); });
-  saveState(); /* v11.326.0: manual Save Layout to Cloud button required */ fdNote(`moved ${((state.formCatalog || {})[mod] || []).find(x => x.id === id)?.label || id} ${dir < 0 ? 'up' : 'down'}`);
+  saveState(); /* v11.330.0: manual Save Layout to Cloud button required */ fdNote(`moved ${((state.formCatalog || {})[mod] || []).find(x => x.id === id)?.label || id} ${dir < 0 ? 'up' : 'down'}`);
   renderCurrentModule();
 }
 function fdToggleShow(mod, id) {
@@ -27420,20 +27448,8 @@ function togglePermission(mode, target, modId, act, val, el) {
     rec = state.permissions[target][modId];
   }
 
+  // v11.330.0: All 5 permissions (View, Create, Edit, Delete, Export) are 100% separate & independent.
   rec[act] = !!val;
-  // Auto-keep View & action checkboxes consistent so there are never half-broken permissions:
-  // - Unticking View turns off Create/Edit/Delete/Export for that module.
-  // - Ticking Create/Edit/Delete/Export automatically turns on View.
-  const tr = el && el.closest ? el.closest('tr') : null;
-  if (act === 'view' && !val) {
-    ['create', 'edit', 'del', 'exp'].forEach(a => {
-      rec[a] = false;
-      if (tr) { const cb = tr.querySelector(`input[data-perm-act="${a}"]`); if (cb) cb.checked = false; }
-    });
-  } else if (act !== 'view' && val && !rec.view) {
-    rec.view = true;
-    if (tr) { const cb = tr.querySelector('input[data-perm-act="view"]'); if (cb) cb.checked = true; }
-  }
 
   if (typeof markSettingEdited === 'function') markSettingEdited(['permissions', 'userPermissions']);
   _permDirty++;
@@ -28080,7 +28096,7 @@ function _execPushSettingsToServerNow() {
   if (state.waTemplates) enqueueSettingSafe_('waTemplates', state.waTemplates, now);
 }
 function pushSettingsToServer() {
-  // v11.326.0: Do NOT pop password on every toggle/click — YYMMDD password is verified ONCE on explicit Save / Sync / Backup buttons!
+  // v11.330.0: Do NOT pop password on every toggle/click — YYMMDD password is verified ONCE on explicit Save / Sync / Backup buttons!
   if (!isCloud() || !isAdmin()) return;
   _execPushSettingsToServerNow();
 }
@@ -28188,7 +28204,7 @@ function renderMenuSettingsTab(panel) {
     </div>`;
   if (typeof window._tkBindMenuTouchDnd === 'function') window._tkBindMenuTouchDnd();
 }
-function _menuChanged() { saveState(); /* v11.326.0: push on Save Menu Layout to Cloud */ renderSidebar(); renderCurrentModule(); }
+function _menuChanged() { saveState(); /* v11.330.0: push on Save Menu Layout to Cloud */ renderSidebar(); renderCurrentModule(); }
 function moveMenuItem(id, dir) {
   const order = getMenuModules().map(m => m.id);
   const i = order.indexOf(id), j = i + dir;
@@ -29893,7 +29909,7 @@ function renderBackupCenter(el) {
 
   el.innerHTML = `
     <div class="space-y-5">
-      <!-- v11.326.0 Unified 1-Menu Backup & Recovery Command Hub -->
+      <!-- v11.330.0 Unified 1-Menu Backup & Recovery Command Hub -->
       <div class="glass-card rounded-2xl p-5 border-cyan-500/35">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -30379,7 +30395,7 @@ function renderReports(el) {
   const cities = Array.from(new Set((state.parties || []).map(p => String(p.city || '').toUpperCase()).filter(Boolean))).sort();
   const people = state.salespersons.filter(s => s.status !== 'Inactive').map(s => s.fullName).filter(canSeePerson);
   const statusOpts = (def[0] === 'visits' || def[0] === 'in') ? ['Pending OUT', 'Completed', 'Cancelled'] : def[0] === 'crm' ? ['Pending', 'Overdue', 'Done'] : def[0] === 'mapping' ? ['Mapped', 'ERP ID missing'] : null;
-  const canExport = true; // v11.326.0: Show PDF & Excel in all reports for every user
+  const canExport = true; // v11.330.0: Show PDF & Excel in all reports for every user
   const _rq = String(f.q || '').trim().toLowerCase();
   const _filteredRepRows = _rq ? rep.rows.filter(r => Object.values(r || {}).some(v => String(v || '').toLowerCase().includes(_rq))) : rep.rows;
   const shown = _filteredRepRows.slice(0, 2500);
@@ -30497,7 +30513,7 @@ function toggleRepCol(type, col, on) {
 }
 
 function exportReport(fmt) {
-  // v11.326.0: Allow all users to export PDF/Excel/CSV from Reports
+  // v11.330.0: Allow all users to export PDF/Excel/CSV from Reports
   const def = REPORT_TYPES.find(t => t[0] === reportType) || REPORT_TYPES[0];
   const f = getReportFilter();
   const hid = ((state.tableCols || {})['rep-' + def[0]] || {}).hidden || [];
@@ -31544,7 +31560,7 @@ function updateFollowUpRow(id, field, val) {
 function renderDashboard2(el) {
   ensureV107State();
   const parties = partyScope();
-  // v11.326.0: O(N+M) pre-index instead of O(N*M) nested filter loops (eliminates 1.5s-10s hang)
+  // v11.330.0: O(N+M) pre-index instead of O(N*M) nested filter loops (eliminates 1.5s-10s hang)
   const _outQtyById = new Map(), _outQtyByName = new Map();
   (state.outVisits || []).forEach(o => {
     if (String(o.orderStatus || '').toUpperCase() !== 'YES') return;
@@ -31954,7 +31970,7 @@ enhanceAllFormsLayout = function(root, modId) {
       });
 
       // Add clean Username strip RIGHT BELOW the Save button!
-      /* v11.326.0: minimal forms — removed User strip so only Save & Cancel appear in form footer */
+      /* v11.330.0: minimal forms — removed User strip so only Save & Cancel appear in form footer */
     }
   });
 
@@ -33546,7 +33562,7 @@ enhanceAllFormsLayout = function(root, modId) {
     state.formSettings.appLook = s;
     saveState();
     clearTimeout(pushT);
-    /* v11.326.0: saved locally only — use Save button to confirm & push to Cloud */
+    /* v11.330.0: saved locally only — use Save button to confirm & push to Cloud */
   }
   window.lookChanged = adminChanged;
   window.lookPushNow = function () {
@@ -36939,7 +36955,7 @@ function openAaTranscriptModal(fileId) {
   ov.innerHTML = `<div class="aa-trans-card" style="background:var(--surface);border:1px solid var(--line-2);border-radius:14px;width:100%;max-width:680px;animation:aaPopIn .2s ease-out;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.7);">
     <div style="display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid #1e293b;background:var(--surface-2);gap:8px;">
       <div style="min-width:0;">
-        <div style="font-size:13.5px;font-weight:800;color:#f8fafc;">💬 Kya Baat Hui — Verbatim Transcript</div>
+        <div style="font-size:13.5px;font-weight:800;color:#f8fafc;">💬 Call Transcript</div>
         <div style="font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.partyName || 'Call')} · ${lines.length} lines</div>
       </div>
       <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -37134,7 +37150,7 @@ function buildAudioDetailInnerHtml(it, linked, idx, total, isModal) {
           <button type="button" onclick="selectAaRow(${Math.min(total - 1, idx + 1)})" class="aa-ibtn" title="Next" style="padding:0 6px;">›</button>` : ''}
           <button type="button" onclick="const c=this.closest('.aa-card')||document;const p=c.querySelector('#aa-pillars-box');if(p)p.scrollIntoView({behavior:'smooth',block:'start'});" class="lg:hidden aa-ibtn" style="border-color:var(--warn);color:var(--warn);">Highlights (${pillars.length}) ↓</button>
           ${it.audioLink ? `<button type="button" onclick="toggleAaInlineAudio(this, ${jsArg(it.audioLink)})" class="aa-ibtn aa-ibtn-play" title="Play Audio In-App"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play Audio</span></button>` : ''}
-          <button type="button" onclick="openAaTranscriptModal(${jsArg(it.fileId)})" class="aa-ibtn aa-ibtn-chat" title="Kya Baat Hui (Transcript)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Kya Baat Hui</span></button>
+          <button type="button" onclick="openAaTranscriptModal(${jsArg(it.fileId)})" class="aa-ibtn aa-ibtn-chat" title="View Call Transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Transcript</span></button>
           ${waUrl ? `<a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener" class="aa-ibtn aa-ibtn-wa" title="WhatsApp Thank You"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>WA Thanks</span></a>` : ''}
           <button type="button" onclick="copyAaSummary(${jsArg(it.fileId)})" class="aa-ibtn" title="Copy Summary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
           ${!isModal ? `<button type="button" onclick="openAudioAnalysisDetail(${jsArg(it.fileId)})" class="aa-ibtn" title="Full Screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>` : ''}
@@ -39644,7 +39660,7 @@ function renderCrmPersonReport(el) {
     state.reportColLayouts[tableKey] = Object.assign({}, state.reportColLayouts[tableKey] || {}, patch);
     if (typeof saveState === 'function') saveState();
     clearTimeout(window._ambColPushTimer);
-    /* v11.326.0: saved locally only — click Save Report Format to sync to Cloud */
+    /* v11.330.0: saved locally only — click Save Report Format to sync to Cloud */
   }
 
   function _reorderTableCols(table, newKeys) {
@@ -41504,7 +41520,7 @@ function renderCrmPersonReport(el) {
       `;
     };
 
-    // Build rows (grouped salesperson-wise if enabled) — v11.326.0: ALL columns cleanly separated
+    // Build rows (grouped salesperson-wise if enabled) — v11.330.0: ALL columns cleanly separated
     const renderOrderRow = (o, idx) => {
       const isBulk = (o.orderSource === 'Bulk Booking' || !!o.bulkBookingId);
       const colCode = o.colorCode || (o.colorDesignNo ? String(o.colorDesignNo).split('/')[0].trim() : '');
@@ -41984,7 +42000,7 @@ function renderCrmPersonReport(el) {
       if (typeof isCloud === 'function' && isCloud()) {
         const today = (typeof getTodayISO==='function'?getTodayISO():new Date(Date.now()+19800000).toISOString().slice(0,10));
         const last = localStorage.getItem('amb_daily_form_layout_bkp') || '';
-        // v11.326.0: Disabled automatic background Drive JSON backup; runs ONLY when user clicks Save / Backup button
+        // v11.330.0: Disabled automatic background Drive JSON backup; runs ONLY when user clicks Save / Backup button
         if (false && last !== today) {
           window._runDailyFormLayoutBackupNow(true);
         }
@@ -45238,7 +45254,7 @@ window._syncReportColLayoutsToCloud = function() {
     } catch (_) {}
   };
 
-  // v11.326.0: Universal 🎨 Colours toggle for EVERY report (Admin Report Theme & Table Styling + Cloud Synced)
+  // v11.330.0: Universal 🎨 Colours toggle for EVERY report (Admin Report Theme & Table Styling + Cloud Synced)
   window.tkToggleReportStylePanel = function(anchorEl, ctx) {
     if (typeof isAdmin === 'function' && !isAdmin()) {
       if (typeof showToast === 'function') showToast('Admin access required to customize report colours.', 'info');
@@ -46620,7 +46636,7 @@ window._syncReportColLayoutsToCloud = function() {
 
   function _upgradeTableInteractions(tbl) {
     if (!tbl) return;
-    // v11.326.0: Always ensure Cloud-saved column widths are applied on EVERY table render!
+    // v11.330.0: Always ensure Cloud-saved column widths are applied on EVERY table render!
     if (typeof window._tkApplyAllSavedColWidths === 'function') {
       try { window._tkApplyAllSavedColWidths(tbl); } catch (_) {}
     }
@@ -47997,7 +48013,7 @@ window._syncReportColLayoutsToCloud = function() {
       state.reportColLayouts = state.reportColLayouts || {};
       state.reportColLayouts[tableKey] = Object.assign({}, state.reportColLayouts[tableKey] || {}, { order });
       if (typeof saveState === 'function') saveState();
-      /* v11.326.0: saved locally only — click Save Report Format to sync to Cloud */
+      /* v11.330.0: saved locally only — click Save Report Format to sync to Cloud */
     }
   }
 
@@ -48083,7 +48099,7 @@ window._syncReportColLayoutsToCloud = function() {
 
   function _attachCrmStyleFilterBar(tbl) {
     if (!tbl || tbl.dataset.v111140Filter === '1') return;
-    // Skip tables that already have their own dedicated advanced filter panels (v11.326.0: also check native filter bar containers)
+    // Skip tables that already have their own dedicated advanced filter panels (v11.330.0: also check native filter bar containers)
     if (tbl.id === 'pcr2-main-table' || tbl.id === 'gr2-main-table' || tbl.id === 'pfr-table' || tbl.id === 'pli-main-table' || tbl.id === 'pli-farzi-table' || tbl.id === 'tna-report-table' || tbl.id === 'sr-inward-table' || tbl.closest('#cpr-wrap')) return;
     const _mcRoot = document.getElementById('main-content');
     if (tbl.closest('#sm-scroll-box, #cpr-wrap')) return;
@@ -48142,7 +48158,7 @@ window._syncReportColLayoutsToCloud = function() {
       </div>`;
 
     anchor.parentNode.insertBefore(bar, anchor);
-    // v11.326.0: Avoid duplicate search bar in [data-ut-bar="1"] whether before OR after unified filter bar
+    // v11.330.0: Avoid duplicate search bar in [data-ut-bar="1"] whether before OR after unified filter bar
     try {
       const _hideUtSearch = (el) => {
         if (el && el.dataset && el.dataset.utBar === '1') {
@@ -53640,7 +53656,7 @@ tr.taskoo-col-search-row,
 
 <!-- TASKOO CRM v11.143.0 — ADVANCE 2.0 PREMIUM UI/UX & GRAPHICS ENGINE -->
 <style id="taskoo-v111410-ui20-css">
-/* v11.326.0: Removed render-blocking @import Google Fonts for instant 2G/offline paint */
+/* v11.330.0: Removed render-blocking @import Google Fonts for instant 2G/offline paint */
 
 html[data-ui20="on"][data-ui20-theme="apple"], html[data-ui20="on"][data-ui20-theme="apple"] body {
   --bg: #eef3fb; --sidebar: rgba(255,255,255,0.82); --surface: rgba(255,255,255,0.86);
@@ -55946,7 +55962,7 @@ html[data-theme="light"] body nav#mobile-nav.mobile-nav:not(.nav-style-dock):not
       await wipeIndexedDbsAndCaches();
       try { sessionStorage.clear(); } catch (_) {}
       try {
-          // v11.326.0: ONLY clear stale data caches — ALWAYS preserve Server Connection (cloudConfig), Device Code & active login!
+          // v11.330.0: ONLY clear stale data caches — ALWAYS preserve Server Connection (cloudConfig), Device Code & active login!
           const _keepKeys = {};
           const _preserveRe = /ambika_device_id|taskoo_device_id|cloud|server|company|session|auth|login|user|ambika_sales_crm|taskoo_saved_cloud/i;
           for (let i = 0; i < localStorage.length; i++) {
@@ -56353,7 +56369,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
 
       if (typeof markSettingEdited === 'function') markSettingEdited(['uiLook', 'formSettings']);
       if (typeof saveState === 'function') saveState();
-      // v11.326.0: Snapshot classic appLook + fullUiUxBackup so ALL themes/layouts sync together to Mobile & Windows EXE!
+      // v11.330.0: Snapshot classic appLook + fullUiUxBackup so ALL themes/layouts sync together to Mobile & Windows EXE!
       try {
         state.formSettings = state.formSettings || {};
         const _alUis = {};
@@ -56654,7 +56670,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
       if (typeof isCloud !== 'function' || !isCloud()) return;
       if (typeof isAdmin !== 'function' || !isAdmin()) return;
       if (typeof state === 'undefined' || !state.session) return;
-      // v11.326.0 CRITICAL FIX: NEVER push localStorage vault before initial Cloud pull finishes!
+      // v11.330.0 CRITICAL FIX: NEVER push localStorage vault before initial Cloud pull finishes!
       // Otherwise a stale Admin device opened next morning overwrites yesterday's saved Form Layout & Settings!
       if (!window._tkInitialPullDone) return;
       if (typeof fdHolding === 'function' && fdHolding()) return;
@@ -63933,7 +63949,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
         state.formSettings.fullUiUxBackup = snap;
         try { localStorage.setItem('ambika_uiux_bkp_at', String(snap.at)); } catch (_) {}
         if (typeof saveState === 'function') saveState();
-        /* v11.326.0: saved locally only — manual Save button pushes to Cloud */
+        /* v11.330.0: saved locally only — manual Save button pushes to Cloud */
       } catch (_) {}
     }, 1800);
   }
@@ -64035,7 +64051,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
     });
   } catch (_) {}
 
-  // 3. v11.326.0 STORAGE PRESSURE SELF-HEALER + MULTI-GB INDEXEDDB OPTIMIZER
+  // 3. v11.330.0 STORAGE PRESSURE SELF-HEALER + MULTI-GB INDEXEDDB OPTIMIZER
   const _healStorage = (force) => {
     try {
       if (navigator.storage && typeof navigator.storage.persist === 'function') {
@@ -64132,7 +64148,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   };
 
 
-  // 6. v11.326.0: Preserve raw native setter as window._tkRawSetItem so saveState() catches real QuotaExceededError!
+  // 6. v11.330.0: Preserve raw native setter as window._tkRawSetItem so saveState() catches real QuotaExceededError!
   try {
     const _origSetItem = Storage.prototype.setItem;
     if (!window._tkRawSetItem) window._tkRawSetItem = _origSetItem;
@@ -64155,7 +64171,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   } catch (_) {}
 
 
-  // v11.326.0: GLOBAL DATE-YEAR TYPING GUARD (ALL REPORTS & FORMS)
+  // v11.330.0: GLOBAL DATE-YEAR TYPING GUARD (ALL REPORTS & FORMS)
   // Fixes Chrome <input type="date"> bug where typing the 1st digit of year (e.g. '2' -> '0002-04-10')
   // fires onchange immediately, triggers full innerHTML re-render, and kicks cursor back to 'dd' segment!
   if (!window._tkDateYearGuardInstalled) {
@@ -64189,7 +64205,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   }
 
   // 7. UNIVERSAL ANDROID & DESKTOP-SAFE EXTERNAL LINK / WHATSAPP OPENER
-  // v11.326.0 FIX: Removed self-recursion bug & fatal window.location.href fallback that replaced the CRM app window!
+  // v11.330.0 FIX: Removed self-recursion bug & fatal window.location.href fallback that replaced the CRM app window!
   window._tkOpenExt = function (url) {
     const u = String(url || '').trim();
     if (!u) return false;
@@ -64604,7 +64620,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   }, 1500);
 
     
-// v11.326.0: Global FileReader error safety net so corrupt/unreadable files never freeze UI spinners
+// v11.330.0: Global FileReader error safety net so corrupt/unreadable files never freeze UI spinners
 (function(){
   if (typeof FileReader === 'undefined' || FileReader.prototype.__tkErrGuarded) return;
   FileReader.prototype.__tkErrGuarded = true;
@@ -65021,7 +65037,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
           'True Native Win32 Window + Embedded WebView2 (Zero Browser Window)',
           'Native Win32 Menu Bar (File/Modules/Backup/View/Help) + System Tray',
           'Single-Instance Mutex + In-Memory WebView2Loader (Zero External DLL)',
-          'Code-Signed NSIS Setup Installer (v11.326.0) + 8-Bundle RAM Server'
+          'Code-Signed NSIS Setup Installer (v11.330.0) + 8-Bundle RAM Server'
         ],
         details: [
           ['Runtime Engine', (window.__TASKOO_NATIVE_DESKTOP__ ? 'True Native Win32 + Embedded WebView2 (' + (window.__TASKOO_NATIVE_DESKTOP__.engine || 'Win32-WebView2') + ')' : 'Native Go 64-bit Win32 + Embedded WebView2')],
@@ -65207,7 +65223,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
         + '<div class="tk-pd-row"><span>Sync Mode / LB Mirrors</span><b>' + _esc(m.syncMode) + ' · ' + m.lbMirrors + ' mirrors</b></div>'
         + '<div class="tk-pd-row"><span>Pending Offline Queue</span><b>' + m.offlineQueue + ' records</b></div>'
         + '<div class="tk-pd-sec">Daily 2:00 AM IST Server Backup</div>'
-        + '<div class="tk-pd-row"><span>2:00 AM Auto-ZIP Trigger</span><b>' + (b2 && b2.enabled ? '🟢 Active' : '⏸ Inactive / Deploy v11.326.0') + '</b></div>'
+        + '<div class="tk-pd-row"><span>2:00 AM Auto-ZIP Trigger</span><b>' + (b2 && b2.enabled ? '🟢 Active' : '⏸ Inactive / Deploy v11.330.0') + '</b></div>'
         + (b2 && b2.lastAt ? '<div class="tk-pd-row"><span>Last 2 AM Backup</span><b>' + _esc(b2.lastAt) + ' (' + (b2.lastTotalRows || 0) + ' rows)</b></div>' : '')
         + '<div class="pt-2 flex gap-2">'
         + '  <button type="button" onclick="_tkClosePerfModal();_tkRunPlatformPerfDiag();" class="btn !h-9 flex-1 text-xs font-bold" style="background:#0ea5e9;color:#fff;border:0;">🔄 Re-Ping Cloud</button>'
@@ -65449,7 +65465,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
     }
     try {
       var r = await window.apiCall('get_daily_2am_atoz_zip_status', {}, 15000);
-      if (!r || !r.ok) { box.innerHTML = '<div class="text-xs opacity-70">Deploy latest Code_v11.326.0.gs to activate Daily 2:00 AM IST A-to-Z ZIP Backup.</div>'; return; }
+      if (!r || !r.ok) { box.innerHTML = '<div class="text-xs opacity-70">Deploy latest Code_v11.330.0.gs to activate Daily 2:00 AM IST A-to-Z ZIP Backup.</div>'; return; }
       var badge = r.enabled
         ? '<span style="background:#10b981;color:#052e16;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;">🟢 ACTIVE · 2:00 AM IST</span>'
         : '<span style="background:#f59e0b;color:#451a03;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;">⏸ PAUSED</span>';
@@ -65535,7 +65551,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
 </script>
 
 
-<!-- === v11.326.0 THEME STUDIO (5 LIVE LOGIN THEMES + 13 UI/UX/FX PACKS) + NOVA LIGHT WHATSAPP CHAT === -->
+<!-- === v11.330.0 THEME STUDIO (5 LIVE LOGIN THEMES + 13 UI/UX/FX PACKS) + NOVA LIGHT WHATSAPP CHAT === -->
 <style id="tk-v112580-style">
 /* ====== 1. NOVA LIGHT WHATSAPP CHAT (Reel #14 @pixelift.studio — Light Default + 15 Smooth Animations) ====== */
 .wa-shell {
@@ -66062,7 +66078,7 @@ html[data-tk-fx-modals="on"] [role="dialog"] {
     container.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
         <div>
-          <div style="font-size:11px;font-weight:800;color:#6366f1;letter-spacing:0.06em;text-transform:uppercase;">v11.326.0 Interactive Studio</div>
+          <div style="font-size:11px;font-weight:800;color:#6366f1;letter-spacing:0.06em;text-transform:uppercase;">v11.330.0 Interactive Studio</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink,#0f172a);">✨ Login Page Themes &amp; UI/UX/FX Motion Studio</div>
           <div style="font-size:12px;color:var(--muted,#64748b);">Live preview &amp; 1-click apply for 5 Login Designs + 13 UI/UX/FX Micro-Interaction Packs</div>
         </div>
@@ -66288,7 +66304,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 
 
-<!-- === v11.326.0 CLEAN TAB-INTEGRATED THEME STUDIO (LOGIN TAB + ANIMATIONS TAB) + MINIMALIST NOTIFICATIONS FX === -->
+<!-- === v11.330.0 CLEAN TAB-INTEGRATED THEME STUDIO (LOGIN TAB + ANIMATIONS TAB) + MINIMALIST NOTIFICATIONS FX === -->
 <style id="tk-v112600-style">
 /* Minimalist Notifications Modal UI + Smooth FX */
 .tk-notif-list {
@@ -66539,7 +66555,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 
 <style id="tk-v112600-smart-minimal">
-/* === v11.326.0 NOTIFICATIONS-ONLY SMALL FONT & ULTRA-MINIMALIST SMART LOOK === */
+/* === v11.330.0 NOTIFICATIONS-ONLY SMALL FONT & ULTRA-MINIMALIST SMART LOOK === */
 .tk-notif-list {
   gap: 6px !important;
 }
@@ -66592,7 +66608,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 <script>
 // ============================================================================
-// v11.326.0: CLOUD BACKUP & LAYOUT STATUS REPORT MODULE
+// v11.330.0: CLOUD BACKUP & LAYOUT STATUS REPORT MODULE
 // Shows EXACTLY where every Layout, Setting, Field Schema, Form & Report Format
 // is backed up (Google Drive Master JSON, Form Layouts Folder, Google Sheet Tabs,
 // Daily 2:00 AM Backup) with direct clickable links, live verification & 1-click actions.
@@ -66629,7 +66645,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
         S.error = '';
         S.lastCheckedLocal = (typeof getNowFormatted === 'function') ? getNowFormatted() : new Date().toLocaleString();
       } else {
-        S.error = (res && res.error) ? String(res.error) : 'Cloud status fetch failed. Latest Code_v11.326.0.gs deploy karein.';
+        S.error = (res && res.error) ? String(res.error) : 'Cloud status fetch failed. Latest Code_v11.330.0.gs deploy karein.';
       }
     } catch (e) {
       S.error = 'Cloud check error: ' + (e && e.message ? e.message : String(e));
@@ -66927,7 +66943,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 
 <script id="taskoo-v112850-permanent-browser-autoupdate">
-// v11.326.0: PERMANENT BROWSER CACHE-BUSTING & AUTO-UPDATE ENGINE (Web / GitHub Pages / PWA)
+// v11.330.0: PERMANENT BROWSER CACHE-BUSTING & AUTO-UPDATE ENGINE (Web / GitHub Pages / PWA)
 (function () {
   if (window._tkBrowserAutoUpdateInstalled) return;
   window._tkBrowserAutoUpdateInstalled = true;
@@ -67998,7 +68014,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
         deviceType: dev.deviceType,
         deviceInfo: dev.deviceInfo,
         deviceId: dev.deviceId,
-        appVersion: 'v11.326.0',
+        appVersion: 'v11.330.0',
         module: String(mod),
         sheet: String(sheet),
         errorMessage: cleanMsg.slice(0, 600),
@@ -68503,7 +68519,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
     try {
       const r = await window.apiCall('get_onedrive_backup_status', {}, 15000);
       if (!r || !r.ok) {
-        box.innerHTML = '<span style="color:#f59e0b;font-weight:700;">ℹ️ Latest Code_v11.326.0.gs deploy karein OneDrive 1:00 PM Auto-Backup ke liye.</span>';
+        box.innerHTML = '<span style="color:#f59e0b;font-weight:700;">ℹ️ Latest Code_v11.330.0.gs deploy karein OneDrive 1:00 PM Auto-Backup ke liye.</span>';
         return;
       }
       window._odState.loaded = true;
@@ -69806,50 +69822,87 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
       });
     }
 
+    // Collect remarks/comments across all standard & custom fields (v11.330.0)
+    function _collectRemarks(rec, defs) {
+      if (!rec || typeof rec !== 'object') return '';
+      var parts = [], seen = {};
+      function addVal(label, raw) {
+        var val = String(raw == null ? '' : raw).trim();
+        if (!val || val === '—' || val === '-') return;
+        var norm = val.toLowerCase().replace(/\s+/g, ' ');
+        if (seen[norm]) return;
+        seen[norm] = 1;
+        parts.push({ label: label, val: val });
+      }
+      (defs || []).forEach(function (d) { addVal(d[0], rec[d[1]]); });
+      if (rec.customFields && typeof rec.customFields === 'object') {
+        Object.keys(rec.customFields).forEach(function (ck) {
+          if (/remark|note|comment|detail|feedback|summary|conversation/i.test(ck)) {
+            addVal(ck, rec.customFields[ck]);
+          }
+        });
+      }
+      if (!parts.length) return '';
+      if (parts.length === 1) return parts[0].val;
+      return parts.map(function (p) { return (p.label ? (p.label + ': ') : '') + p.val; }).join('\n');
+    }
+
     // 1. IN Visits
     (state.inVisits || []).forEach(function (v) {
       if (!v || !v.nextFollowUpDate || v.followUpDone) return;
-      var sum = (v.remarks ? ('Baat: ' + v.remarks) : ('IN Visit follow-up (' + (v.inNo || v.id) + ')'));
+      var rem = _collectRemarks(v, [
+        ['Remarks', 'remarks'], ['Remark', 'remark'], ['Notes', 'notes'],
+        ['Conversation', 'conversation'], ['Customer Comments', 'customerComments'],
+        ['Salesperson Comments', 'salesPersonComments']
+      ]);
+      var sum = rem ? ('Remarks: ' + rem) : ('IN Visit follow-up (' + (v.inNo || v.id) + ')');
       pushItem('inVisits', 'in-visit', 'IN Visit Follow-Up', '#0284c7', '#e0f2fe', v, v.nextFollowUpDate, sum, {
         'Ref No.': v.inNo || v.id,
-        'Jis Time Baat Hui': v.timestamp || '—',
+        'Visit Date & Time': v.timestamp || '—',
         'Follow-Up Date': _fmtD(v.nextFollowUpDate),
         'Salesperson': v.personName || '—',
         'Broker / Brand': [v.brokerName, v.brandName].filter(Boolean).join(' · ') || '—',
         'Area / City': [v.area, v.city].filter(Boolean).join(', ') || '—',
-        'Kya Baat Hui (Remarks)': v.remarks || 'No remarks entered at IN time.'
+        'Visit Remarks': rem || 'No remarks entered.'
       });
     });
 
     // 2. OUT Visits
     (state.outVisits || []).forEach(function (v) {
       if (!v || !v.nextFollowUpDate || v.followUpDone) return;
-      var sum = (v.remarks ? ('Baat: ' + v.remarks) : ('OUT Visit follow-up — Order: ' + (v.orderStatus || 'NO')));
+      var rem = _collectRemarks(v, [
+        ['Remarks', 'remarks'], ['Remark', 'remark'], ['Notes', 'notes'],
+        ['Conversation', 'conversation'], ['Feedback', 'fabricFeedback'],
+        ['Customer Comments', 'customerComments'], ['Salesperson Comments', 'salesPersonComments']
+      ]);
+      var sum = rem ? ('Remarks: ' + rem) : ('OUT Visit follow-up — Order: ' + (v.orderStatus || 'NO'));
       pushItem('outVisits', 'out-visit', 'OUT Visit Follow-Up', '#d97706', '#fef3c7', v, v.nextFollowUpDate, sum, {
         'Ref No.': (v.outNo || v.id) + (v.inNo ? (' (IN: ' + v.inNo + ')') : ''),
-        'Jis Time Baat Hui': v.timestamp || '—',
+        'Visit Date & Time': v.timestamp || '—',
         'Follow-Up Date': _fmtD(v.nextFollowUpDate),
         'Salesperson': v.personName || '—',
         'Available / Order': (v.available || '—') + ' / Order: ' + (v.orderStatus || 'NO') + (v.qty ? (' (Qty: ' + v.qty + ')') : ''),
         'Quality / Fabric Feedback': [v.qualityPurchased, v.fabricFeedback].filter(Boolean).join(' — ') || '—',
         'Trend': v.trendDuration || '—',
-        'Kya Baat Hui (Remarks)': v.remarks || '—'
+        'Visit Remarks': rem || 'No remarks entered.'
       });
     });
 
     // 3. Customer Calling
     (state.customerCalls || []).forEach(function (c) {
       if (!c || !c.nextFollowUpDate || c.followUpDone) return;
-      var talk = [c.customerComments, c.salesPersonComments].filter(Boolean).join(' | ');
-      var sum = talk ? ('Baat: ' + talk) : ('Customer Call follow-up (' + (c.callNo || c.id) + ')');
+      var custRem = _collectRemarks(c, [['Customer Comments', 'customerComments'], ['Conversation', 'conversation'], ['Remarks', 'remarks']]);
+      var spRem = _collectRemarks(c, [['Salesperson Comments', 'salesPersonComments'], ['CRM Head Comment', 'crmHeadComment']]);
+      var talk = [custRem, spRem].filter(Boolean).join(' | ');
+      var sum = talk ? ('Notes: ' + talk) : ('Customer Call follow-up (' + (c.callNo || c.id) + ')');
       pushItem('customerCalls', 'customer-calling', 'Customer Call Follow-Up', '#4f46e5', '#e0e7ff', c, c.nextFollowUpDate, sum, {
         'Call No.': c.callNo || c.id,
-        'Jis Time Call Hua': c.timestamp || '—',
+        'Call Date & Time': c.timestamp || '—',
         'Follow-Up Date': _fmtD(c.nextFollowUpDate),
         'Salesperson': c.personName || '—',
         'Call Duration': (c.callTime || 0) + ' min',
-        'Customer Comment (Party ne kya kaha)': c.customerComments || '—',
-        'Salesperson Comment (Humne kya kaha)': c.salesPersonComments || '—',
+        'Customer Comments': custRem || '—',
+        'Salesperson Comments': spRem || '—',
         'Sales Trip / Segment': [c.salesTrip, c.workingSegment].filter(Boolean).join(' · ') || '—'
       });
     });
@@ -69857,16 +69910,26 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
     // 4. CRM Calling
     (state.crmCalls || []).forEach(function (c) {
       if (!c || !c.nextFollowUpDate || String(c.status || 'Pending') !== 'Pending') return;
-      var sum = (c.remarks ? ('Baat: ' + c.remarks) : ((c.purpose || 'CRM Follow-Up') + ' — ' + (c.outcome || '')));
+      var rem = _collectRemarks(c, [
+        ['CRM Remarks', 'remarks'],
+        ['Customer Comments', 'customerComments'],
+        ['Salesperson Comments', 'salesPersonComments'],
+        ['CRM Head Comment', 'crmHeadComment'],
+        ['Conversation', 'conversation'],
+        ['Resolve Note', 'resolveNote'],
+        ['CRM Remarks', 'crmRemarks'],
+        ['Notes', 'notes']
+      ]);
+      var sum = rem ? ('Remarks: ' + rem) : ((c.purpose || 'CRM Follow-Up') + ' — ' + (c.outcome || ''));
       pushItem('crmCalls', 'crm-calling', 'CRM Follow-Up', '#db2777', '#fce7f3', c, c.nextFollowUpDate, sum, {
         'CRM No.': c.crmNo || c.id,
-        'Jis Time Baat Hui': c.timestamp || '—',
+        'Call Date & Time': c.timestamp || '—',
         'Follow-Up Date': _fmtD(c.nextFollowUpDate),
         'Caller / Salesperson': [c.personName, c.salespersonName].filter(Boolean).join(' / ') || '—',
         'Purpose / Outcome': (c.purpose || '—') + ' · ' + (c.outcome || '—'),
         'Priority': c.priority || 'Medium',
         'Sampling ID': c.samplingId || '—',
-        'Kya Baat Hui (CRM Remarks)': c.remarks || '—'
+        'CRM Remarks': rem || 'No remarks entered.'
       });
     });
 
@@ -69875,16 +69938,20 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
       if (!t || (typeof taskIsOpen === 'function' && !taskIsOpen(t))) return;
       var targetDate = t.remarksDate || t.dueDate || '';
       if (!targetDate) return;
-      var sum = '[' + (t.taskType || 'Task') + '] ' + (t.remarks || t.purpose || 'Task Follow-Up');
+      var rem = _collectRemarks(t, [
+        ['Remarks', 'remarks'], ['Remark', 'remark'], ['Notes', 'notes'],
+        ['Details', 'details'], ['Purpose', 'purpose']
+      ]);
+      var sum = '[' + (t.taskType || 'Task') + '] ' + (rem || 'Task Follow-Up');
       pushItem('dailyTasks', 'daily-tasks', 'Task: ' + (t.taskType || 'Follow-Up'), '#059669', '#d1fae5', t, targetDate, sum, {
         'Task ID': t.id || '—',
         'Task Type': t.taskType || 'Follow-Up',
-        'Jis Time Create Hua': t.timestamp || '—',
+        'Created Date & Time': t.timestamp || '—',
         'Remarks Date': _fmtD(t.remarksDate || ''),
         'Due Date': _fmtD(t.dueDate || ''),
         'Assigned To / By': (t.personName || '—') + (t.assignedByName ? (' (by ' + t.assignedByName + ')') : ''),
         'Head / Purpose': (t.head || '—') + ' · ' + (t.purpose || '—'),
-        'Kya Baat Hui (Remarks)': t.remarks || t.purpose || '—'
+        'Task Remarks': rem || 'No remarks entered.'
       });
     });
 
@@ -69905,7 +69972,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
     var party = (typeof partyById === 'function' && item.partyId) ? partyById(item.partyId) : null;
     var phone = String((party && (party.mobile || party.phone || party.whatsapp)) || '').replace(/[^\d+]/g, '');
     var rowsHtml = Object.keys(item.details || {}).map(function (k) {
-      var isTalk = /baat|remark|comment/i.test(k);
+      var isTalk = /date & time|remark|comment|conversation|notes/i.test(k);
       return '<div style="padding:8px 10px;border-radius:10px;background:' + (isTalk ? 'rgba(37,99,235,0.08)' : 'var(--surface-2,#f8fafc)') + ';border:1px solid ' + (isTalk ? 'rgba(37,99,235,0.28)' : 'var(--line,#e2e8f0)') + ';">'
         + '<div style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;opacity:.7;margin-bottom:2px;">' + _esc(k) + '</div>'
         + '<div style="font-size:12.5px;font-weight:' + (isTalk ? '700' : '600') + ';white-space:pre-wrap;line-height:1.45;">' + _esc(item.details[k]) + '</div>'
@@ -70402,7 +70469,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
         <div style="border-top:1px solid rgba(148,163,184,.2);padding-top:12px;">
           <label style="display:block;font-size:12px;font-weight:800;margin-bottom:6px;">Select Files to Upload Live (index.html, sw.js, version.json, etc.)</label>
           <input id="tk-gh-files" type="file" multiple style="width:100%;font-size:12px;margin-bottom:8px;" />
-          <input id="tk-gh-msg" value="Live deploy v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '11.326.0'} from TASKOO CRM" placeholder="Commit message" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:12px;margin-bottom:8px;" />
+          <input id="tk-gh-msg" value="Live deploy v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '11.330.0'} from TASKOO CRM" placeholder="Commit message" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:12px;margin-bottom:8px;" />
           <button type="button" onclick="window.tkUploadFilesToGithubLive()" style="width:100%;background:#059669;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;">⬆ Upload & Make Live on GitHub</button>
         </div>
 
@@ -70551,5 +70618,174 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
   setTimeout(injectGhLauncher, 1200);
 })();
 </script>
+
+<style id="tk-report-wrap-and-pdf-fix-v113290">
+/* v11.330.0: Enable clean text wrapping across ALL on-screen reports & PDF exports */
+#main-content table td,
+#main-content table th,
+.tbl td,
+.tbl th {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  vertical-align: top !important;
+  line-height: 1.38;
+}
+#main-content table td.truncate,
+#main-content table td .truncate,
+#main-content table td.whitespace-nowrap,
+#main-content table th.whitespace-nowrap {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+/* Keep interactive buttons, links & compact status pills single-line inside wrapped cells */
+#main-content table td button,
+#main-content table td a,
+#main-content table td .badge,
+#main-content table td [class*="rounded-full"] {
+  white-space: nowrap;
+}
+@media print {
+  body:not(.cpr-printing):not(.taskoo-pdf-open) #print-area {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  #print-area th, #print-area td,
+  #cpr-print-sheet th, #cpr-print-sheet td,
+  .taskoo-pdf-table th, .taskoo-pdf-table td {
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    vertical-align: top !important;
+  }
+  #print-area tr, #cpr-print-sheet tr, .taskoo-pdf-table tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+</style>
+
+<style id="tk-ios-viewport-fix-v113300">
+/* v11.330.0: iOS Safari / iOS PWA full-screen width lock, zero horizontal cutoff & safe-area bottom nav fix */
+html {
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+}
+body {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 1023px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    min-height: 100dvh !important;
+  }
+  #app,
+  #app > div,
+  main,
+  #main-content {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow-x: clip !important;
+  }
+  #main-content {
+    padding-left: max(10px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(10px, env(safe-area-inset-right, 0px)) !important;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .app-header {
+    width: 100% !important;
+    max-width: 100vw !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    padding-left: max(12px, env(safe-area-inset-left, 0px)) !important;
+    padding-right: max(12px, env(safe-area-inset-right, 0px)) !important;
+  }
+  .app-header > * {
+    min-width: 0 !important;
+  }
+  /* Home hero & cards: prevent right-edge text/card clipping on narrow iPhones (375px-430px) */
+  .home-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 4px auto !important;
+    box-sizing: border-box !important;
+  }
+  .home-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 14px !important;
+    gap: 14px !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+  }
+  .home-head,
+  .home-hello,
+  .hm-strip,
+  .hm-josh,
+  .hm-news,
+  .hm-nh,
+  .hm-nl,
+  .hm-qt-top {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+  .home-hello > div,
+  .home-head > div,
+  .hm-josh,
+  .hm-qt,
+  .hm-news,
+  .hm-nl > * {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+  .hm-qt-top {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  /* Always keep mobile bottom navigation pinned cleanly above iPhone Home Indicator */
+  nav#mobile-nav.mobile-nav {
+    position: fixed !important;
+    left: max(8px, env(safe-area-inset-left, 0px)) !important;
+    right: max(8px, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    box-sizing: border-box !important;
+    z-index: 60 !important;
+  }
+  nav#mobile-nav.nav-style-classic,
+  nav#mobile-nav.nav-style-topline {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    max-width: 100vw !important;
+    padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+  }
+  /* Prevent iOS Safari input auto-zoom when tapping fields */
+  input, select, textarea {
+    font-size: max(16px, 1em);
+  }
+}
+</style>
 </body>
 </html>

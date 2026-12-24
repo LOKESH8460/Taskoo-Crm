@@ -1,8 +1,8 @@
 {
-  "version": "11.326.0",
+  "version": "11.330.0",
   "appName": "TASKOO CRM",
   "company": "Ambika Overseas Pvt Ltd",
   "releaseDate": "2026-12-24",
-  "minCodeVersion": "11.326.0",
-  "notes": "Multi-GB IndexedDB Storage Upgrade + localStorage Quota Bug Fix + Unified Cloud Theme/Layout Sync + GitHub Direct Live Upload Settings Form"
+  "minCodeVersion": "11.327.0",
+  "notes": "Fixed iOS Safari/PWA full-screen viewport cutoff, right-edge overflow, and bottom navigation safe-area clipping."
 }
