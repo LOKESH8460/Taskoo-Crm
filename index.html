@@ -148,7 +148,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
 <script id="tk-v112860-clean-upgrade-boot">
-// v11.325.0: Clean-Cache-On-Upgrade Boot Engine (Android APK + Windows Desktop + Web/PWA)
+// v11.326.0: Clean-Cache-On-Upgrade Boot Engine (Android APK + Windows Desktop + Web/PWA)
 (function () {
   const CUR_VER = '11.294.0';
   try {
@@ -304,7 +304,7 @@
 </script>
 
 <style id="taskoo-v112510-z-toast">
-/* TASKOO v11.325.0 Deterministic Z-Index Layering */
+/* TASKOO v11.326.0 Deterministic Z-Index Layering */
 #toast, .toast, #tk-toast, .tk-toast, #toast-box, [id*="toast"] { z-index: 2147483000 !important; }
 #please-wait, #loading-overlay, .loading-overlay { z-index: 2147482500 !important; }
 </style>
@@ -3929,7 +3929,7 @@ window._imDel=function(id){
   showToast('Item deleted','info');_imRe();
 };
 window._imExp=function(){
-  // v11.325.0: Allow all users to export Item Master
+  // v11.326.0: Allow all users to export Item Master
   var rows=_imLs(),hd=['Item Name','Item ID','Development (Sample Code)','Create Date','Launch Date','Create By','Time Stamp','Item Type'];
   var csv=[hd.join(',')].concat(rows.map(r=>[r.itemName,r.itemId,r.devCode,r.createDate,r.launchDate,r.createBy,r.timestamp,r.itemType].map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(','))).join('\n');
   var _b=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});if(typeof saveBlob==='function')saveBlob(_b,'Item_Master.csv');else{var a=document.createElement('a');var _u=URL.createObjectURL(_b);a.href=_u;a.download='Item_Master.csv';a.click();setTimeout(()=>URL.revokeObjectURL(_u),1500);}
@@ -4290,7 +4290,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </style>
 
 
-<!-- [TASKOO v11.325.0] Enterprise Runtime Shields #12-#15: MutationObserver Anti-Freeze, Passive Scroll, Currency Rounding & Unified Z-Index Hierarchy -->
+<!-- [TASKOO v11.326.0] Enterprise Runtime Shields #12-#15: MutationObserver Anti-Freeze, Passive Scroll, Currency Rounding & Unified Z-Index Hierarchy -->
 <style id="tk-v112630-zindex-hierarchy">
 :root {
   --tk-z-sticky: 100;
@@ -4382,7 +4382,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.325.0] Enterprise Runtime Shields #16-#19: IST Midnight Date, Double-Tap Submit Lock, Safe RegExp, Blob Auto-Revoke & Promise Rejection Boundary -->
+<!-- [TASKOO v11.326.0] Enterprise Runtime Shields #16-#19: IST Midnight Date, Double-Tap Submit Lock, Safe RegExp, Blob Auto-Revoke & Promise Rejection Boundary -->
 <script id="tk-v112640-shields-16-19">
 (function(){
   if (window.__tkShields1619Installed) return;
@@ -4447,7 +4447,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.325.0] Enterprise Runtime Shields #20-#21: Search Input Debounce Helper + Hardware/Media/GPS Auto-Cleanup -->
+<!-- [TASKOO v11.326.0] Enterprise Runtime Shields #20-#21: Search Input Debounce Helper + Hardware/Media/GPS Auto-Cleanup -->
 <script id="tk-v112650-shields-20-21">
 (function(){
   if (window.__tkShields2021Installed) return;
@@ -4504,7 +4504,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.325.0] Enterprise Runtime Shield #22: Mobile Overflow Guard, Dynamic Keypad Enhancer & Safe Attribute JSON -->
+<!-- [TASKOO v11.326.0] Enterprise Runtime Shield #22: Mobile Overflow Guard, Dynamic Keypad Enhancer & Safe Attribute JSON -->
 <style id="tk-v112660-mobile-overflow-guard">
 @media (max-width: 640px) {
   html, body { max-width: 100vw; overflow-x: hidden; }
@@ -4545,7 +4545,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.325.0] Enterprise Runtime Shield #23: Safe JSON Parse, Zero-NaN Math, Safe Popup Open & Dynamic Indian FY -->
+<!-- [TASKOO v11.326.0] Enterprise Runtime Shield #23: Safe JSON Parse, Zero-NaN Math, Safe Popup Open & Dynamic Indian FY -->
 <script id="tk-v112670-shield-23">
 (function(){
   if (window.__tkShield23Installed) return;
@@ -4578,7 +4578,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
     return startY + '-' + String((startY + 1) % 100).padStart(2, '0');
   };
 
-  // Popup-blocker-safe single-tab external link helper (v11.325.0: never opens 2 tabs, never replaces CRM app)
+  // Popup-blocker-safe single-tab external link helper (v11.326.0: never opens 2 tabs, never replaces CRM app)
   window.tkSafeOpen = function(url, target) {
     try {
       if (!url) return null;
@@ -4603,7 +4603,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </script>
 
 
-<!-- [TASKOO v11.325.0] Enterprise Runtime Shield #24: CSS Var Fallbacks & IndexedDB Emergency Fallback Recovery -->
+<!-- [TASKOO v11.326.0] Enterprise Runtime Shield #24: CSS Var Fallbacks & IndexedDB Emergency Fallback Recovery -->
 <style id="tk-v112680-css-fallbacks">
 :root {
   --card: var(--surface, #ffffff);
@@ -4984,7 +4984,7 @@ th.amb-col-enh.amb-col-over{box-shadow:inset 3px 0 0 #06b6d4!important;backgroun
 </style>
 
 <style id="tk-minimal-forms-v113120">
-/* v11.325.0: Ultra-Clean Minimal & Uniform Forms — ONLY "Save" & "Cancel" + Header Username Only */
+/* v11.326.0: Ultra-Clean Minimal & Uniform Forms — ONLY "Save" & "Cancel" + Header Username Only */
 .below-save-user-strip { display: none !important; }
 
 .tk-hdr-profile-wrap {
@@ -6080,7 +6080,7 @@ function copyTextSafe(txt, okMsg) {
     fallback();
   }
 }
-const APP_VERSION = '11.325.0'; // keep equal to Code.gs APP_BACKEND_VERSION and the APK versionName
+const APP_VERSION = '11.326.0'; // keep equal to Code.gs APP_BACKEND_VERSION and the APK versionName
 function appPlatform() {
   // v11.30: the iPhone app (WKWebView shell) loads this same web app; its bridge also answers to AndroidBridge.
   if (/AmbikaCRM-iOS/.test(navigator.userAgent)) return 'ios';
@@ -6312,7 +6312,7 @@ async function runAppUpdate() {
     openExternal(toDirectDownloadUrl(r && r.exeUrl));
     return;
   }
-  // v11.325.0: Permanent Web/Browser Hard Cache-Busting Update (unregisters stale SW + clears ALL caches + bypasses HTTP cache)
+  // v11.326.0: Permanent Web/Browser Hard Cache-Busting Update (unregisters stale SW + clears ALL caches + bypasses HTTP cache)
   if (typeof window._tkForceWebHardUpdate === 'function') {
     return window._tkForceWebHardUpdate(r && r.version);
   }
@@ -6873,7 +6873,7 @@ function tblSwapCols(tbl, fromIdx, toIdx) {
     else tr.insertBefore(moving, cells[toIdx]);
   });
 }
-// v11.325.0: UNIVERSAL SAVE PASSWORD GATE (Today's Date in YYMMDD format)
+// v11.326.0: UNIVERSAL SAVE PASSWORD GATE (Today's Date in YYMMDD format)
 window.tkExpectedSavePassword = function () {
   const iso = (typeof getTodayISO === 'function')
     ? getTodayISO()
@@ -6951,7 +6951,7 @@ window.tkVerifySavePassword = function (actionLabel, onSuccess) {
 };
 
 
-// v11.325.0: UNIVERSAL COLUMN RESIZE SAVE, CLOUD BACKUP & AUTO-APPLY ENGINE (ALL REPORTS + DESKTOP + ALL USERS)
+// v11.326.0: UNIVERSAL COLUMN RESIZE SAVE, CLOUD BACKUP & AUTO-APPLY ENGINE (ALL REPORTS + DESKTOP + ALL USERS)
 window._tkCleanColLabel = function(th, idx) {
   if (!th) return 'Col ' + (Number(idx || 0) + 1);
   if (th.dataset && th.dataset.colLabel && th.dataset.colLabel.trim()) return th.dataset.colLabel.trim();
@@ -7173,7 +7173,7 @@ function tblSaveState(tbl, key) {
   state.tableCols[key] = { order, hidden, orderLabels, hiddenLabels, widths, updatedAt: Date.now() };
   saveState();
 }
-// v11.325.0: DIRECT VERIFIED CLOUD SAVE ENGINE (Flushes Settings_Permissions to Google Sheet + saves Master JSON to Google Drive immediately!)
+// v11.326.0: DIRECT VERIFIED CLOUD SAVE ENGINE (Flushes Settings_Permissions to Google Sheet + saves Master JSON to Google Drive immediately!)
 window._tkFlushReportFormatToCloudNow = async function(label) {
   const lbl = String(label || 'Report Format');
   if (typeof markSettingEdited === 'function') {
@@ -7314,7 +7314,7 @@ function tblApplySaved(tbl, key) {
   } else if (Array.isArray(pref.hidden)) {
     pref.hidden.forEach(origIdx => tblApplyColVis(tbl, origIdx, false));
   }
-  // v11.325.0: Restore Cloud-saved resized column widths (th + td + maxWidth) for ALL users & Desktop
+  // v11.326.0: Restore Cloud-saved resized column widths (th + td + maxWidth) for ALL users & Desktop
   if (pref.widths && typeof pref.widths === 'object') {
     const ths = Array.from(tbl.querySelectorAll('thead tr:first-child > th'));
     ths.forEach((th, idx) => {
@@ -7604,7 +7604,7 @@ function enhanceAllTables(root, modId) {
             if (typeof tblRebuildMenu === 'function') tblRebuildMenu();
           }
         });
-        // v11.325.0: Right-edge column width resizer handle (saves to Cloud on 💾 Save Report Format)
+        // v11.326.0: Right-edge column width resizer handle (saves to Cloud on 💾 Save Report Format)
         if (!th.querySelector('.tk-col-resizer')) {
           if (!th.style.position) th.style.position = 'relative';
           const rz = document.createElement('span');
@@ -7679,7 +7679,7 @@ function enhanceAllTables(root, modId) {
       countBadge.textContent = n + ' / ' + totalRows;
     });
 
-    // v11.325.0: If report already has a dedicated top filter bar, hide duplicate bottom search input
+    // v11.326.0: If report already has a dedicated top filter bar, hide duplicate bottom search input
     try {
       const _mc = document.getElementById('main-content');
       if (_mc && _mc.querySelector('#ptna-min-filter, #pfr-controls, #cpr-wrap, #gr2-quick-search, #pcr2-quick-search, .taskoo-cpr-bar')) {
@@ -7829,7 +7829,7 @@ function enhanceAllTables(root, modId) {
     det.addEventListener('toggle', () => { if (det.open) tblRebuildMenu(); });
     det.appendChild(sum); det.appendChild(menu);
 
-    // v11.325.0: MERGE top report header action row (Image 2) + table toolbar (Image 3) into ONE SINGLE ROW with ZERO duplicates!
+    // v11.326.0: MERGE top report header action row (Image 2) + table toolbar (Image 3) into ONE SINGLE ROW with ZERO duplicates!
     let _hdrActions = null;
     try {
       const _modScope = tbl.closest('#main-content, #module-root, #app-content, main, section') || host.parentNode;
@@ -7906,7 +7906,7 @@ function enhanceAllTables(root, modId) {
   }
 }
 
-// v11.325.0: Universal Save Report Format helper (works for CRM Person Report, Payment Follow-Up, AND all standard report tables!)
+// v11.326.0: Universal Save Report Format helper (works for CRM Person Report, Payment Follow-Up, AND all standard report tables!)
 window._tkSaveAnyReportFormat = function(tbl, modKey) {
   if (typeof isAdmin === 'function' && !isAdmin()) {
     if (typeof showToast === 'function') showToast('Admin access required to save report format.', 'info');
@@ -8000,8 +8000,8 @@ window._tkSaveAnyReportFormat = function(tbl, modKey) {
   if (typeof window.syncAllLayoutsToDrive === 'function') window.syncAllLayoutsToDrive();
 };
 
-// v11.325.0: Universal All-Report Header Enhancer — guarantees Image-2 options (🎨 Colours, N rows, 💾 Save Report Format, Columns / Drag, PDF, Excel) in ONE SINGLE ROW on EVERY report (including data-no-autobar reports like CRM Person Report, Payment Follow-Up, Sales Ledger, Ageing Analysis, OUT Visit Report, etc.)!
-// v11.325.0: Strict Header Deduplicator — ensures ZERO duplicate Save Report Format / N rows / Colours / Columns buttons
+// v11.326.0: Universal All-Report Header Enhancer — guarantees Image-2 options (🎨 Colours, N rows, 💾 Save Report Format, Columns / Drag, PDF, Excel) in ONE SINGLE ROW on EVERY report (including data-no-autobar reports like CRM Person Report, Payment Follow-Up, Sales Ledger, Ageing Analysis, OUT Visit Report, etc.)!
+// v11.326.0: Strict Header Deduplicator — ensures ZERO duplicate Save Report Format / N rows / Colours / Columns buttons
 window._tkDedupeReportHeader = function(hdrRow) {
   if (!hdrRow) return;
   let seenSave = 0, seenRows = 0, seenColours = 0, seenCols = 0;
@@ -8023,7 +8023,7 @@ window._tkDedupeReportHeader = function(hdrRow) {
   });
 };
 
-// v11.325.0: Universal Production-TNA-Style 2-Row Filter Bar for ALL Reports (From Date, To Date, All Salesperson, All Status, All Party/Category, Search, Clear)
+// v11.326.0: Universal Production-TNA-Style 2-Row Filter Bar for ALL Reports (From Date, To Date, All Salesperson, All Status, All Party/Category, Search, Clear)
 window._tkParseAnyDateISO = function(str) {
   const s = String(str || '').trim();
   if (!s) return '';
@@ -8121,7 +8121,7 @@ window._tkInjectUniversalReportFilterBar = function(root, modId) {
     // Place cleanly right above the table's card wrapper (or overflow container)
     const tableHost = tbl.closest('.glass-card') || tbl.closest('.overflow-x-auto') || tbl;
     if (!tableHost || !tableHost.parentNode) return;
-    // v11.325.0: Never inject inside a multi-column grid container (e.g. xl:grid-cols-12) or when tableHost already has native search/filter controls
+    // v11.326.0: Never inject inside a multi-column grid container (e.g. xl:grid-cols-12) or when tableHost already has native search/filter controls
     const _pCls = String(tableHost.parentNode.className || '');
     if (/\b(?:sm:|md:|lg:|xl:|2xl:)?grid-cols-(?:[2-9]|1[0-2])\b/.test(_pCls)) return;
     const _hostCtrls = Array.from(tableHost.querySelectorAll('input[type="text"], input[type="search"], select')).filter(el => !el.closest('table, .modal, form, [data-ut-bar="1"]'));
@@ -9144,6 +9144,12 @@ async function hydrateSideState() {
       if (ph === undefined || state[k] === ph || (Array.isArray(state[k]) && state[k].length === 0 && Array.isArray(v) && v.length > 0)) { state[k] = (Array.isArray(v) && Array.isArray(state[k]) && state[k].length) ? state[k].concat(v) : v; }
     } catch (e) { console.warn('side load', k, e); }
   }
+  try {
+    if (state.formSettings && !state.formSettings.fullUiUxBackup) {
+      const _fbRestored = await idbGet('media', SIDE_PREFIX + '__fullUiUxBackup__');
+      if (_fbRestored && typeof _fbRestored === 'object') state.formSettings.fullUiUxBackup = _fbRestored;
+    }
+  } catch (_) {}
   _sideReady = true;
   keys.forEach(k => { _sideSig.set(k, sideSig(state[k])); });
   document.documentElement.classList.remove('side-loading');
@@ -9181,11 +9187,20 @@ function saveState() {
 
   // Proactive IndexedDB offload: keep all large collections (>= 40 rows) in IndexedDB
   // so localStorage stays tiny (< 250 KB) and NEVER hits the 5 MB QuotaExceededError during bulk uploads!
+  // v11.326.0: Offload duplicate fullUiUxBackup from localStorage -> IndexedDB (keeps RAM & Cloud copy intact)
+  if (_sideReady && copy.formSettings && typeof copy.formSettings === 'object' && copy.formSettings.fullUiUxBackup) {
+    try {
+      const _fb = copy.formSettings.fullUiUxBackup;
+      idbPut('media', SIDE_PREFIX + '__fullUiUxBackup__', _fb).catch(() => {});
+      copy.formSettings = Object.assign({}, copy.formSettings);
+      delete copy.formSettings.fullUiUxBackup;
+    } catch (_) {}
+  }
   if (_sideReady) {
     PROACTIVE_IDB_KEYS.forEach(k => {
       if (SIDE_NEVER.has(k) || sideSet.has(k)) return;
       const v = copy[k];
-      if (Array.isArray(v) && v.length >= 40) {
+      if (Array.isArray(v) && v.length >= 15) {
         sideSet.add(k);
         side.push(k);
         newlySpilled.push(k);
@@ -9204,9 +9219,9 @@ function saveState() {
 
   let json = JSON.stringify(copy);
 
-  // If remaining localStorage payload is still > 1.2 MB, proactively spill biggest remaining non-core keys
-  if (_sideReady && json.length > 1200000) {
-    for (let p = 0; p < 20 && json.length > 1200000; p++) {
+  // v11.326.0: Keep localStorage compact (< 450 KB) by spilling big non-core keys to multi-GB IndexedDB
+  if (_sideReady && json.length > 450000) {
+    for (let p = 0; p < 25 && json.length > 450000; p++) {
       let big = null, size = 0;
       Object.keys(copy).forEach(k => {
         if (SIDE_NEVER.has(k) || !copy[k] || typeof copy[k] !== 'object') return;
@@ -9223,10 +9238,11 @@ function saveState() {
 
   for (let tries = 0; ; tries++) {
     try {
-      // Write compact STORAGE_KEY first (frees localStorage space if previously bloated), then SIDE_KEY
-      localStorage.setItem(STORAGE_KEY, json);
+      // v11.326.0: Use raw unswallowed setItem so QuotaExceededError ALWAYS triggers IndexedDB spill!
+      const _rawSet = window._tkRawSetItem || Storage.prototype.setItem;
+      _rawSet.call(localStorage, STORAGE_KEY, json);
       if (sideChanged) {
-        try { localStorage.setItem(SIDE_KEY, JSON.stringify(side)); } catch (_) {}
+        try { _rawSet.call(localStorage, SIDE_KEY, JSON.stringify(side)); } catch (_) {}
       }
       break;
     } catch (e) {
@@ -10260,7 +10276,7 @@ async function exportToExcel(filename, reportTitle, rawRows) {
   } catch (e) { pb.close('Export failed', 'error'); showToast('Export failed: ' + (e.message || e), 'error'); }
 }
 
-// v11.325.0: WYSIWYG Styled Excel Export — exports EXACT visible columns, order, header/row/cell background colours & font colours
+// v11.326.0: WYSIWYG Styled Excel Export — exports EXACT visible columns, order, header/row/cell background colours & font colours
 window.exportTableToStyledExcel = function(tbl, filename, reportTitle) {
   try {
     if (!tbl || !tbl.querySelector) {
@@ -10508,7 +10524,7 @@ window.exportTableToStyledExcel = function(tbl, filename, reportTitle) {
   }
 };
 
-// v11.325.0: Universal Styled Excel helper — prefers live rendered table (exact visible columns + font & cell colours), falls back to exportToExcel
+// v11.326.0: Universal Styled Excel helper — prefers live rendered table (exact visible columns + font & cell colours), falls back to exportToExcel
 window._exportActiveReportTableExcel = function(filename, title, fallbackRows, tableSelector) {
   try {
     const mc = document.getElementById('main-content');
@@ -10534,7 +10550,7 @@ window._exportActiveReportTableExcel = function(filename, title, fallbackRows, t
   return false;
 };
 
-// v11.325.0: UNIVERSAL WYSIWYG EXACT-AS-SCREEN STYLED PDF EXPORTER
+// v11.326.0: UNIVERSAL WYSIWYG EXACT-AS-SCREEN STYLED PDF EXPORTER
 // Captures the LIVE rendered table: exact visible columns only (hidden columns excluded),
 // exact dragged column order, exact resized column widths, exact filtered rows, and exact Admin Report Theme colours!
 window.exportTableToStyledPdf = function(tbl, reportTitle, subtitle) {
@@ -10805,7 +10821,7 @@ function logExportAudit(reportName, fmt, rowCount, filterInfo) {
   } catch (_) {}
 }
 async function printReportPDF(reportTitle, rawRows) {
-  // v11.325.0: First export the EXACT live on-screen report table (dragged columns, hidden columns, resized widths & colours)!
+  // v11.326.0: First export the EXACT live on-screen report table (dragged columns, hidden columns, resized widths & colours)!
   if (typeof window._exportActiveReportTablePdf === 'function' && window._exportActiveReportTablePdf(reportTitle)) {
     return;
   }
@@ -10882,7 +10898,7 @@ async function printReportPDF(reportTitle, rawRows) {
 }
 
 function renderExportBar(reportKey, reportTitle) {
-  // v11.325.0: Show PDF, Excel & CSV export buttons to all logged-in users in every report
+  // v11.326.0: Show PDF, Excel & CSV export buttons to all logged-in users in every report
   return `
     <div class="flex items-center gap-1.5">
       <button type="button" onclick="runReportExport(${jsArg(reportKey)},'pdf',${jsArg(reportTitle)})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-[11px] font-bold flex items-center gap-1">
@@ -11552,7 +11568,7 @@ function createDevUser(e) {
 }
 
 function runReportExport(key, fmt, title) {
-  // v11.325.0: Allow PDF/Excel/CSV report export for all users
+  // v11.326.0: Allow PDF/Excel/CSV report export for all users
   // v11.52: only the asked report is built (before, every report was built for every export — slow with big data).
   const map = {
     inVisits: () => stdExportRows('IN_Visits', visibleInVisits()),
@@ -12783,7 +12799,7 @@ async function runSyncPass(silent) {
           }
           done.add(q.qid);
         } else if (q.sheet === 'Master_Book' && /Duplicate party exists/i.test(String(r.error || ''))) {
-          // v11.325.0: Party already exists on server (retry/double-tap) -> clear stale duplicate from queue
+          // v11.326.0: Party already exists on server (retry/double-tap) -> clear stale duplicate from queue
           done.add(q.qid);
           synced++;
         } else {
@@ -13099,8 +13115,13 @@ async function pullFromServer(silent = true) {
     if (isValidObj(st.formSettings) && !keep('formSettings')) state.formSettings = Object.assign({}, state.formSettings, st.formSettings);
     if (isValidObj(st.menuConfig) && !keep('menuConfig')) state.menuConfig = Object.assign(getDefaultState().menuConfig, st.menuConfig);
     if (Array.isArray(st.appReleases)) state.appReleases = st.appReleases;
-    if (isValidObj(st.branding) && !keep('branding')) { state.branding = st.branding; applyBranding(); }
-    if (isValidObj(st.uiLook) && !keep('uiLook')) { state.uiLook = st.uiLook; applyUiLook(); }
+    if (isValidObj(st.branding) && !keep('branding')) { state.branding = st.branding; try { applyBranding(); } catch (_) {} }
+    if (isValidObj(st.uiLook) && !keep('uiLook')) { state.uiLook = st.uiLook; try { applyUiLook(); } catch (_) {} }
+    // v11.326.0: Immediately re-apply ALL Admin theme, classic look, glass, report style & nav layers after Cloud pull
+    try { if (typeof window.taskooEnforceGlobalLook === 'function') window.taskooEnforceGlobalLook(); } catch (_) {}
+    try { if (typeof window.applyAdminLook === 'function') window.applyAdminLook(true); } catch (_) {}
+    try { if (typeof window.applyReportStyleTheme === 'function') window.applyReportStyleTheme(); } catch (_) {}
+    try { if (typeof renderMobileNav === 'function') renderMobileNav(); } catch (_) {}
     if (isValidObj(st.tableCols) && !keep('tableCols')) state.tableCols = Object.assign({}, state.tableCols || {}, st.tableCols);
     if (isValidObj(st.reportColLayouts) && !keep('reportColLayouts')) state.reportColLayouts = Object.assign({}, state.reportColLayouts || {}, st.reportColLayouts);
     if (isValidObj(st.formCatalog) && !keep('formCatalog')) state.formCatalog = Object.assign({}, state.formCatalog || {}, st.formCatalog);
@@ -16137,7 +16158,7 @@ function ssEnhance(sel) {
 function enhanceLongSelects(root) {
   (root || document).querySelectorAll('select').forEach(s => { try { ssEnhance(s); } catch (e) { /* skip this one */ } });
 }
-// v11.325.0: Zero-hang virtualized select loader for large party/broker lists (keeps DOM <option> count = 1 instead of 8,000+)
+// v11.326.0: Zero-hang virtualized select loader for large party/broker lists (keeps DOM <option> count = 1 instead of 8,000+)
 window._tkSetVirtualSelect = function(sel, items, selectedVal, emptyOptHtml) {
   if (!sel) return;
   const arr = Array.isArray(items) ? items : [];
@@ -17848,7 +17869,7 @@ async function submitInVisit(e) {
     recordAudit('IN_Visits', 'CREATE', rec.inNo, `IN Visit ${rec.inNo} for ${rec.partyName} (${rec.partyId}) — ${rec.timeDistance}`, null, rec);
     saveState();
     if (typeof window._tkHideFormDock === 'function') { try { window._tkHideFormDock(); } catch (_) {} }
-    // v11.325.0: Show smooth animated IN Saved -> OUT Page switch overlay, then switch to OUT Visit
+    // v11.326.0: Show smooth animated IN Saved -> OUT Page switch overlay, then switch to OUT Visit
     (function _showInToOutAnim(partyLabel, cityLabel) {
       try {
         const oldOv = document.getElementById('tk-in-to-out-overlay');
@@ -20140,7 +20161,7 @@ function submitOutVisit(e) {
   if (typeof window._tkHideFormDock === 'function') { try { window._tkHideFormDock(); } catch (_) {} }
   renderSidebar();
   renderCurrentModule();
-  // v11.325.0: Stage 1 Congratulations (5s wait) -> Stage 2 Animated OUT Saved -> IN Page switch
+  // v11.326.0: Stage 1 Congratulations (5s wait) -> Stage 2 Animated OUT Saved -> IN Page switch
   (function _showOutCongratsThenSwitchIn(partyLabel, cityLabel, orderSt, orderQty, mins) {
     try {
       const oldOv = document.getElementById('tk-out-to-in-overlay');
@@ -21591,7 +21612,7 @@ function renderAllotStatusReportBody(page) {
   }
 }
 function exportAllotStatusReport(fmt) {
-  // v11.325.0: Allow all users to export Allotment Status Report
+  // v11.326.0: Allow all users to export Allotment Status Report
   const ctx = window._allotRepCtx;
   if (!ctx) return;
   const rows = getFilteredAllotReportRows().map(p => ({
@@ -26038,7 +26059,7 @@ function fdSave(mod, id, patch, what) {
   const n = Object.assign({}, all[mod][id] || {}, patch);
   Object.keys(n).forEach(k => { if (n[k] === undefined || n[k] === null) delete n[k]; });
   if (Object.keys(n).length) all[mod][id] = n; else delete all[mod][id];
-  saveState(); /* v11.325.0: manual Save Layout to Cloud button required */
+  saveState(); /* v11.326.0: manual Save Layout to Cloud button required */
   if (what) { fdNote(what); recordAudit('Settings_Permissions', 'FORM_LAYOUT', mod + '.' + id, `${fdLabelOf(mod)}: ${what}`, null, null); }
 }
 function fdMove(mod, id, dir) {
@@ -26049,7 +26070,7 @@ function fdMove(mod, id, dir) {
   const all = (state.formSettings.formLayout = state.formSettings.formLayout || {});
   all[mod] = all[mod] || {};
   list.forEach((fid, k) => { all[mod][fid] = Object.assign({}, all[mod][fid] || {}, { order: k + 1 }); });
-  saveState(); /* v11.325.0: manual Save Layout to Cloud button required */ fdNote(`moved ${((state.formCatalog || {})[mod] || []).find(x => x.id === id)?.label || id} ${dir < 0 ? 'up' : 'down'}`);
+  saveState(); /* v11.326.0: manual Save Layout to Cloud button required */ fdNote(`moved ${((state.formCatalog || {})[mod] || []).find(x => x.id === id)?.label || id} ${dir < 0 ? 'up' : 'down'}`);
   renderCurrentModule();
 }
 function fdToggleShow(mod, id) {
@@ -28059,7 +28080,7 @@ function _execPushSettingsToServerNow() {
   if (state.waTemplates) enqueueSettingSafe_('waTemplates', state.waTemplates, now);
 }
 function pushSettingsToServer() {
-  // v11.325.0: Do NOT pop password on every toggle/click — YYMMDD password is verified ONCE on explicit Save / Sync / Backup buttons!
+  // v11.326.0: Do NOT pop password on every toggle/click — YYMMDD password is verified ONCE on explicit Save / Sync / Backup buttons!
   if (!isCloud() || !isAdmin()) return;
   _execPushSettingsToServerNow();
 }
@@ -28167,7 +28188,7 @@ function renderMenuSettingsTab(panel) {
     </div>`;
   if (typeof window._tkBindMenuTouchDnd === 'function') window._tkBindMenuTouchDnd();
 }
-function _menuChanged() { saveState(); /* v11.325.0: push on Save Menu Layout to Cloud */ renderSidebar(); renderCurrentModule(); }
+function _menuChanged() { saveState(); /* v11.326.0: push on Save Menu Layout to Cloud */ renderSidebar(); renderCurrentModule(); }
 function moveMenuItem(id, dir) {
   const order = getMenuModules().map(m => m.id);
   const i = order.indexOf(id), j = i + dir;
@@ -29872,7 +29893,7 @@ function renderBackupCenter(el) {
 
   el.innerHTML = `
     <div class="space-y-5">
-      <!-- v11.325.0 Unified 1-Menu Backup & Recovery Command Hub -->
+      <!-- v11.326.0 Unified 1-Menu Backup & Recovery Command Hub -->
       <div class="glass-card rounded-2xl p-5 border-cyan-500/35">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div>
@@ -30358,7 +30379,7 @@ function renderReports(el) {
   const cities = Array.from(new Set((state.parties || []).map(p => String(p.city || '').toUpperCase()).filter(Boolean))).sort();
   const people = state.salespersons.filter(s => s.status !== 'Inactive').map(s => s.fullName).filter(canSeePerson);
   const statusOpts = (def[0] === 'visits' || def[0] === 'in') ? ['Pending OUT', 'Completed', 'Cancelled'] : def[0] === 'crm' ? ['Pending', 'Overdue', 'Done'] : def[0] === 'mapping' ? ['Mapped', 'ERP ID missing'] : null;
-  const canExport = true; // v11.325.0: Show PDF & Excel in all reports for every user
+  const canExport = true; // v11.326.0: Show PDF & Excel in all reports for every user
   const _rq = String(f.q || '').trim().toLowerCase();
   const _filteredRepRows = _rq ? rep.rows.filter(r => Object.values(r || {}).some(v => String(v || '').toLowerCase().includes(_rq))) : rep.rows;
   const shown = _filteredRepRows.slice(0, 2500);
@@ -30476,7 +30497,7 @@ function toggleRepCol(type, col, on) {
 }
 
 function exportReport(fmt) {
-  // v11.325.0: Allow all users to export PDF/Excel/CSV from Reports
+  // v11.326.0: Allow all users to export PDF/Excel/CSV from Reports
   const def = REPORT_TYPES.find(t => t[0] === reportType) || REPORT_TYPES[0];
   const f = getReportFilter();
   const hid = ((state.tableCols || {})['rep-' + def[0]] || {}).hidden || [];
@@ -31523,7 +31544,7 @@ function updateFollowUpRow(id, field, val) {
 function renderDashboard2(el) {
   ensureV107State();
   const parties = partyScope();
-  // v11.325.0: O(N+M) pre-index instead of O(N*M) nested filter loops (eliminates 1.5s-10s hang)
+  // v11.326.0: O(N+M) pre-index instead of O(N*M) nested filter loops (eliminates 1.5s-10s hang)
   const _outQtyById = new Map(), _outQtyByName = new Map();
   (state.outVisits || []).forEach(o => {
     if (String(o.orderStatus || '').toUpperCase() !== 'YES') return;
@@ -31933,7 +31954,7 @@ enhanceAllFormsLayout = function(root, modId) {
       });
 
       // Add clean Username strip RIGHT BELOW the Save button!
-      /* v11.325.0: minimal forms — removed User strip so only Save & Cancel appear in form footer */
+      /* v11.326.0: minimal forms — removed User strip so only Save & Cancel appear in form footer */
     }
   });
 
@@ -33525,7 +33546,7 @@ enhanceAllFormsLayout = function(root, modId) {
     state.formSettings.appLook = s;
     saveState();
     clearTimeout(pushT);
-    /* v11.325.0: saved locally only — use Save button to confirm & push to Cloud */
+    /* v11.326.0: saved locally only — use Save button to confirm & push to Cloud */
   }
   window.lookChanged = adminChanged;
   window.lookPushNow = function () {
@@ -33541,12 +33562,15 @@ enhanceAllFormsLayout = function(root, modId) {
       _runPush();
     }
   };
-  window.applyAdminLook = function () {
+  window.applyAdminLook = function (force) {
     if (!state.session) return;
     const s = (state.formSettings || {}).appLook;
     if (!s) return;
-    // Admin's own device: take the server copy only when it is newer than what this device last set.
-    if (isAdmin() && !(Number(s.at) > Number(localStorage.getItem('ambika_look_at') || 0))) return;
+    // Admin's own device: take the server copy when newer OR when forced after a Cloud pull.
+    const _srvAt = Number(s.at || 0);
+    const _locAt = Number(localStorage.getItem('ambika_look_at') || 0);
+    if (!force && isAdmin() && !(_srvAt > _locAt)) return;
+    if (force && _srvAt >= _locAt) window.__lookApplied = '';
     const key = JSON.stringify(s);
     if (window.__lookApplied === key) return;
     window.__lookApplied = key;
@@ -39620,7 +39644,7 @@ function renderCrmPersonReport(el) {
     state.reportColLayouts[tableKey] = Object.assign({}, state.reportColLayouts[tableKey] || {}, patch);
     if (typeof saveState === 'function') saveState();
     clearTimeout(window._ambColPushTimer);
-    /* v11.325.0: saved locally only — click Save Report Format to sync to Cloud */
+    /* v11.326.0: saved locally only — click Save Report Format to sync to Cloud */
   }
 
   function _reorderTableCols(table, newKeys) {
@@ -41480,7 +41504,7 @@ function renderCrmPersonReport(el) {
       `;
     };
 
-    // Build rows (grouped salesperson-wise if enabled) — v11.325.0: ALL columns cleanly separated
+    // Build rows (grouped salesperson-wise if enabled) — v11.326.0: ALL columns cleanly separated
     const renderOrderRow = (o, idx) => {
       const isBulk = (o.orderSource === 'Bulk Booking' || !!o.bulkBookingId);
       const colCode = o.colorCode || (o.colorDesignNo ? String(o.colorDesignNo).split('/')[0].trim() : '');
@@ -41960,7 +41984,7 @@ function renderCrmPersonReport(el) {
       if (typeof isCloud === 'function' && isCloud()) {
         const today = (typeof getTodayISO==='function'?getTodayISO():new Date(Date.now()+19800000).toISOString().slice(0,10));
         const last = localStorage.getItem('amb_daily_form_layout_bkp') || '';
-        // v11.325.0: Disabled automatic background Drive JSON backup; runs ONLY when user clicks Save / Backup button
+        // v11.326.0: Disabled automatic background Drive JSON backup; runs ONLY when user clicks Save / Backup button
         if (false && last !== today) {
           window._runDailyFormLayoutBackupNow(true);
         }
@@ -45214,7 +45238,7 @@ window._syncReportColLayoutsToCloud = function() {
     } catch (_) {}
   };
 
-  // v11.325.0: Universal 🎨 Colours toggle for EVERY report (Admin Report Theme & Table Styling + Cloud Synced)
+  // v11.326.0: Universal 🎨 Colours toggle for EVERY report (Admin Report Theme & Table Styling + Cloud Synced)
   window.tkToggleReportStylePanel = function(anchorEl, ctx) {
     if (typeof isAdmin === 'function' && !isAdmin()) {
       if (typeof showToast === 'function') showToast('Admin access required to customize report colours.', 'info');
@@ -46596,7 +46620,7 @@ window._syncReportColLayoutsToCloud = function() {
 
   function _upgradeTableInteractions(tbl) {
     if (!tbl) return;
-    // v11.325.0: Always ensure Cloud-saved column widths are applied on EVERY table render!
+    // v11.326.0: Always ensure Cloud-saved column widths are applied on EVERY table render!
     if (typeof window._tkApplyAllSavedColWidths === 'function') {
       try { window._tkApplyAllSavedColWidths(tbl); } catch (_) {}
     }
@@ -47973,7 +47997,7 @@ window._syncReportColLayoutsToCloud = function() {
       state.reportColLayouts = state.reportColLayouts || {};
       state.reportColLayouts[tableKey] = Object.assign({}, state.reportColLayouts[tableKey] || {}, { order });
       if (typeof saveState === 'function') saveState();
-      /* v11.325.0: saved locally only — click Save Report Format to sync to Cloud */
+      /* v11.326.0: saved locally only — click Save Report Format to sync to Cloud */
     }
   }
 
@@ -48059,7 +48083,7 @@ window._syncReportColLayoutsToCloud = function() {
 
   function _attachCrmStyleFilterBar(tbl) {
     if (!tbl || tbl.dataset.v111140Filter === '1') return;
-    // Skip tables that already have their own dedicated advanced filter panels (v11.325.0: also check native filter bar containers)
+    // Skip tables that already have their own dedicated advanced filter panels (v11.326.0: also check native filter bar containers)
     if (tbl.id === 'pcr2-main-table' || tbl.id === 'gr2-main-table' || tbl.id === 'pfr-table' || tbl.id === 'pli-main-table' || tbl.id === 'pli-farzi-table' || tbl.id === 'tna-report-table' || tbl.id === 'sr-inward-table' || tbl.closest('#cpr-wrap')) return;
     const _mcRoot = document.getElementById('main-content');
     if (tbl.closest('#sm-scroll-box, #cpr-wrap')) return;
@@ -48118,7 +48142,7 @@ window._syncReportColLayoutsToCloud = function() {
       </div>`;
 
     anchor.parentNode.insertBefore(bar, anchor);
-    // v11.325.0: Avoid duplicate search bar in [data-ut-bar="1"] whether before OR after unified filter bar
+    // v11.326.0: Avoid duplicate search bar in [data-ut-bar="1"] whether before OR after unified filter bar
     try {
       const _hideUtSearch = (el) => {
         if (el && el.dataset && el.dataset.utBar === '1') {
@@ -53616,7 +53640,7 @@ tr.taskoo-col-search-row,
 
 <!-- TASKOO CRM v11.143.0 — ADVANCE 2.0 PREMIUM UI/UX & GRAPHICS ENGINE -->
 <style id="taskoo-v111410-ui20-css">
-/* v11.325.0: Removed render-blocking @import Google Fonts for instant 2G/offline paint */
+/* v11.326.0: Removed render-blocking @import Google Fonts for instant 2G/offline paint */
 
 html[data-ui20="on"][data-ui20-theme="apple"], html[data-ui20="on"][data-ui20-theme="apple"] body {
   --bg: #eef3fb; --sidebar: rgba(255,255,255,0.82); --surface: rgba(255,255,255,0.86);
@@ -55922,7 +55946,7 @@ html[data-theme="light"] body nav#mobile-nav.mobile-nav:not(.nav-style-dock):not
       await wipeIndexedDbsAndCaches();
       try { sessionStorage.clear(); } catch (_) {}
       try {
-          // v11.325.0: ONLY clear stale data caches — ALWAYS preserve Server Connection (cloudConfig), Device Code & active login!
+          // v11.326.0: ONLY clear stale data caches — ALWAYS preserve Server Connection (cloudConfig), Device Code & active login!
           const _keepKeys = {};
           const _preserveRe = /ambika_device_id|taskoo_device_id|cloud|server|company|session|auth|login|user|ambika_sales_crm|taskoo_saved_cloud/i;
           for (let i = 0; i < localStorage.length; i++) {
@@ -56329,24 +56353,55 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
 
       if (typeof markSettingEdited === 'function') markSettingEdited(['uiLook', 'formSettings']);
       if (typeof saveState === 'function') saveState();
+      // v11.326.0: Snapshot classic appLook + fullUiUxBackup so ALL themes/layouts sync together to Mobile & Windows EXE!
+      try {
+        state.formSettings = state.formSettings || {};
+        const _alUis = {};
+        try { const u = JSON.parse(localStorage.getItem('ambika_uis') || '{}'); ['motion','scroll','shrink','count'].forEach(k => { if (k in u) _alUis[k] = u[k]; }); } catch (_) {}
+        const _nowMs = Date.now();
+        state.formSettings.appLook = Object.assign({}, state.formSettings.appLook || {}, {
+          theme: state.ambikaTheme || '',
+          mode: state.theme || 'dark',
+          glass: !!state.transparentGlassMenu,
+          nav: localStorage.getItem('ambika_navlook') || '',
+          login: localStorage.getItem('ambika_login_look') || '',
+          wa: localStorage.getItem('ambika_wa_look') || '',
+          uis: JSON.stringify(_alUis),
+          waReplies: localStorage.getItem('ambika_wa_replies') || '',
+          at: _nowMs
+        });
+        try { localStorage.setItem('ambika_look_at', String(_nowMs)); } catch (_) {}
+        if (typeof window.captureFullUiUxBackup === 'function') {
+          state.formSettings.fullUiUxBackup = window.captureFullUiUxBackup(true);
+          try { localStorage.setItem('ambika_uiux_bkp_at', String(state.formSettings.fullUiUxBackup.at || _nowMs)); } catch (_) {}
+        }
+      } catch (_) {}
+      if (typeof saveState === 'function') saveState();
       if (typeof enqueueSettingSafe_ === 'function') {
         const ts = (typeof nowIso === 'function' ? nowIso() : new Date().toISOString());
         enqueueSettingSafe_('uiLook', state.uiLook, ts);
         if (state.formSettings) enqueueSettingSafe_('formSettings', state.formSettings, ts);
+        if (state.menuConfig) enqueueSettingSafe_('menuConfig', state.menuConfig, ts);
+        if (state.branding) enqueueSettingSafe_('branding', state.branding, ts);
       }
       if (typeof pushSettingsToServer === 'function') pushSettingsToServer();
       if (typeof showToast === 'function') showToast('⏳ All Theme & Layout sabhi users aur Desktop apps par push ho raha hai...', 'info');
       let _pushedOk = false;
       try {
         if (typeof isCloud === 'function' && isCloud()) {
+          let okAll = true;
           if (typeof window._tkExpressPushSingle === 'function') {
-            const r = await window._tkExpressPushSingle('Settings_Permissions', 'uiLook', 20000);
-            _pushedOk = !!(r && r.ok);
-          }
-          if (!_pushedOk && typeof syncOfflineQueue === 'function') {
+            for (const _sk of ['uiLook', 'formSettings', 'menuConfig', 'branding']) {
+              try {
+                const _rr = await window._tkExpressPushSingle('Settings_Permissions', _sk, 22000);
+                if (!(_rr && _rr.ok)) okAll = false;
+              } catch (_) { okAll = false; }
+            }
+          } else { okAll = false; }
+          if (!okAll && typeof syncOfflineQueue === 'function') {
             await syncOfflineQueue(true);
-            _pushedOk = !(state.offlineQueue || []).some(q => q.sheet === 'Settings_Permissions' && q.key === 'uiLook');
           }
+          _pushedOk = !(state.offlineQueue || []).some(q => q.sheet === 'Settings_Permissions' && ['uiLook', 'formSettings'].includes(String(q.key)));
         }
       } catch (_) {}
       if (typeof window.taskooEnforceGlobalLook === 'function') window.taskooEnforceGlobalLook();
@@ -56599,7 +56654,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
       if (typeof isCloud !== 'function' || !isCloud()) return;
       if (typeof isAdmin !== 'function' || !isAdmin()) return;
       if (typeof state === 'undefined' || !state.session) return;
-      // v11.325.0 CRITICAL FIX: NEVER push localStorage vault before initial Cloud pull finishes!
+      // v11.326.0 CRITICAL FIX: NEVER push localStorage vault before initial Cloud pull finishes!
       // Otherwise a stale Admin device opened next morning overwrites yesterday's saved Form Layout & Settings!
       if (!window._tkInitialPullDone) return;
       if (typeof fdHolding === 'function' && fdHolding()) return;
@@ -57081,9 +57136,12 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
     else if (pendingQ > 100) addIssue('Cloud Sync Queue', 'WARNING', `${pendingQ} Pending Rows`, 'Badi offline queue sync hone ka wait kar rahi hai.', 'Internet stable rakh kar Manual Sync dabayein.', 10);
     else addIssue('Cloud Sync Queue', 'HEALTHY', `${pendingQ} Pending / 0 Failed`, 'Saara data Cloud ke saath clean sync ho raha hai.', 'Koi action zaroori nahi.', 0);
 
-    if (lsPct >= 80) addIssue('Device Storage Load', 'CRITICAL', `${lsKb} KB (${lsPct}%)`, 'Browser localStorage 5MB limit ke kareeb hai — saves slow ho sakte hain.', 'Old cache clear karein aur Cloud Backup lekar reload karein.', 18);
-    else if (lsPct >= 60) addIssue('Device Storage Load', 'WARNING', `${lsKb} KB (${lsPct}%)`, 'Local storage load moderate-high hai.', 'Normal monitoring rakhein.', 8);
-    else addIssue('Device Storage Load', 'HEALTHY', `${lsKb} KB (${lsPct}%)`, 'Device memory aur storage load bilkul smooth hai.', 'Koi action zaroori nahi.', 0);
+    let _stSum = { lsKb, lsPct, idbUsedMb: 0, idbQuotaMb: 0, persisted: false };
+    try { if (typeof window._tkGetStorageSummary === 'function') _stSum = await window._tkGetStorageSummary(); } catch (_) {}
+    const _idbLabel = _stSum.idbQuotaMb > 0 ? ` • IndexedDB: ${_stSum.idbUsedMb} / ${_stSum.idbQuotaMb} MB${_stSum.persisted ? ' (Persistent)' : ''}` : '';
+    if (_stSum.lsPct >= 80) addIssue('Device Storage Load', 'CRITICAL', `${_stSum.lsKb} KB (${_stSum.lsPct}%)${_idbLabel}`, 'localStorage 5MB limit ke kareeb hai — Optimization se heavy data IndexedDB (' + (_stSum.idbQuotaMb || '500+') + ' MB) me move ho jayega.', '<button type="button" onclick="window._tkOptimizeStorageNow && window._tkOptimizeStorageNow()" style="background:#4f46e5;color:#fff;border:0;border-radius:6px;padding:3px 9px;font-weight:700;cursor:pointer;">Optimize Storage Now</button>', 18);
+    else if (_stSum.lsPct >= 60) addIssue('Device Storage Load', 'WARNING', `${_stSum.lsKb} KB (${_stSum.lsPct}%)${_idbLabel}`, 'localStorage moderate-high hai; IndexedDB multi-GB fallback active hai.', '<button type="button" onclick="window._tkOptimizeStorageNow && window._tkOptimizeStorageNow()" style="background:#4f46e5;color:#fff;border:0;border-radius:6px;padding:3px 9px;font-weight:700;cursor:pointer;">Optimize Storage</button>', 8);
+    else addIssue('Device Storage Load', 'HEALTHY', `${_stSum.lsKb} KB (${_stSum.lsPct}%)${_idbLabel}`, 'localStorage compact hai & multi-GB IndexedDB active hai.', 'Koi action zaroori nahi.', 0);
 
     if (avgMs > 3500 || tel.slowCount >= 3) addIssue('Cloud Speed / Latency', 'WARNING', `${avgMs} ms avg`, `${tel.slowCount} slow requests (>3s) aaye hain (Network: ${netType}).`, 'Bulk Upload Settings me Batch Size 300 rakhein agar network slow ho.', 12);
     else addIssue('Cloud Speed / Latency', 'HEALTHY', avgMs ? `${avgMs} ms avg` : 'Fast', `API response speed achhi hai (Network: ${netType}).`, 'Koi action zaroori nahi.', 0);
@@ -63875,7 +63933,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
         state.formSettings.fullUiUxBackup = snap;
         try { localStorage.setItem('ambika_uiux_bkp_at', String(snap.at)); } catch (_) {}
         if (typeof saveState === 'function') saveState();
-        /* v11.325.0: saved locally only — manual Save button pushes to Cloud */
+        /* v11.326.0: saved locally only — manual Save button pushes to Cloud */
       } catch (_) {}
     }, 1800);
   }
@@ -63977,29 +64035,87 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
     });
   } catch (_) {}
 
-  // 3. STORAGE PRESSURE SELF-HEALER — Prevents QuotaExceededError on field Android phones
-  const _healStorage = () => {
+  // 3. v11.326.0 STORAGE PRESSURE SELF-HEALER + MULTI-GB INDEXEDDB OPTIMIZER
+  const _healStorage = (force) => {
     try {
+      if (navigator.storage && typeof navigator.storage.persist === 'function') {
+        navigator.storage.persist().catch(() => {});
+      }
       let totalChars = 0;
+      const bigKeys = [];
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i);
-        totalChars += (k ? k.length : 0) + (localStorage.getItem(k) || '').length;
+        if (!k) continue;
+        const v = localStorage.getItem(k) || '';
+        const len = k.length + v.length;
+        totalChars += len;
+        if (len > 40000 && k !== STORAGE_KEY && k !== SIDE_KEY) bigKeys.push([k, len, v]);
       }
       const kb = Math.round((totalChars * 2) / 1024);
-      if (kb > 4300) {
+      if (force || kb > 1800) {
         const telKey = 'taskoo_api_telemetry_v1';
         const raw = localStorage.getItem(telKey);
-        if (raw && raw.length > 40000) {
+        if (raw && raw.length > 15000) {
           try {
             const t = JSON.parse(raw);
-            if (Array.isArray(t.recent)) t.recent = t.recent.slice(-25);
-            localStorage.setItem(telKey, JSON.stringify(t));
+            if (Array.isArray(t.recent)) t.recent = t.recent.slice(-20);
+            (window._tkRawSetItem || Storage.prototype.setItem).call(localStorage, telKey, JSON.stringify(t));
           } catch (_) { localStorage.removeItem(telKey); }
+        }
+        // Clean stale/huge non-core pull cache / duplicate backup keys from localStorage
+        bigKeys.forEach(([k, len, v]) => {
+          if (/pull|backup|cache|snapshot|telemetry|audit|log/i.test(k) && k !== 'ambika_uiux_bkp_at') {
+            if (typeof idbPut === 'function') {
+              try { idbPut('media', '__ls_migrated__:' + k, v).catch(() => {}); } catch (_) {}
+            }
+            if (len > 80000 || /pull_fp|telemetry|cache/i.test(k)) {
+              try { localStorage.removeItem(k); } catch (_) {}
+            }
+          }
+        });
+        // Trigger saveState() so oversized collections spill to IndexedDB automatically
+        if (typeof _sideReady !== 'undefined' && _sideReady && typeof saveState === 'function') {
+          try { saveState(); } catch (_) {}
         }
       }
     } catch (_) {}
   };
-  setTimeout(_healStorage, 5000);
+  window._tkHealStorage = _healStorage;
+  window._tkOptimizeStorageNow = async function() {
+    _healStorage(true);
+    if (typeof sideWriteNow === 'function') { try { await sideWriteNow(true); } catch (_) {} }
+    if (typeof showToast === 'function') {
+      const s = await window._tkGetStorageSummary();
+      showToast(`✅ Storage optimized! localStorage: ${s.lsKb} KB • IndexedDB: ${s.idbQuotaMb} MB available`, 'success', 5500);
+    }
+    if (typeof renderCurrentModule === 'function' && state && state.currentModule === 'app-health') {
+      renderCurrentModule();
+    }
+  };
+  window._tkGetStorageSummary = async function() {
+    let chars = 0;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        chars += (k ? k.length : 0) + (localStorage.getItem(k) || '').length;
+      }
+    } catch (_) {}
+    const lsKb = Math.round((chars * 2) / 1024);
+    const lsPct = Math.min(100, Math.round((lsKb / 5120) * 100));
+    let idbUsedMb = 0, idbQuotaMb = 0, persisted = false;
+    try {
+      if (navigator.storage && typeof navigator.storage.estimate === 'function') {
+        const est = await navigator.storage.estimate();
+        idbUsedMb = Math.round(((est.usage || 0) / (1024 * 1024)) * 10) / 10;
+        idbQuotaMb = Math.round((est.quota || 0) / (1024 * 1024));
+      }
+      if (navigator.storage && typeof navigator.storage.persisted === 'function') {
+        persisted = await navigator.storage.persisted();
+      }
+    } catch (_) {}
+    return { lsKb, lsPct, idbUsedMb, idbQuotaMb, persisted };
+  };
+  setTimeout(() => _healStorage(false), 3500);
 
   // 4. WI-FI ONLY MEDIA HELPER (used by Sync Modes)
   window.taskooShouldDeferMediaUpload = function () {
@@ -64016,14 +64132,22 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   };
 
 
-  // 6. GLOBAL localStorage.setItem QUOTA SHIELD (protects all 32+ direct setItem calls from QuotaExceededError crash)
+  // 6. v11.326.0: Preserve raw native setter as window._tkRawSetItem so saveState() catches real QuotaExceededError!
   try {
     const _origSetItem = Storage.prototype.setItem;
+    if (!window._tkRawSetItem) window._tkRawSetItem = _origSetItem;
     if (!_origSetItem.__tkGuarded) {
       Storage.prototype.setItem = function (k, v) {
         try { return _origSetItem.call(this, k, v); }
         catch (err) {
-          try { _healStorage(); return _origSetItem.call(this, k, v); } catch (_) { return; }
+          try { _healStorage(true); return _origSetItem.call(this, k, v); }
+          catch (err2) {
+            if (typeof k === 'string' && typeof idbPut === 'function') {
+              try { idbPut('media', '__ls_overflow__:' + k, String(v || '')).catch(() => {}); } catch (_) {}
+            }
+            console.warn('[StorageQuota] Overflow routed to IndexedDB for key:', k);
+            return;
+          }
         }
       };
       Storage.prototype.setItem.__tkGuarded = true;
@@ -64031,7 +64155,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   } catch (_) {}
 
 
-  // v11.325.0: GLOBAL DATE-YEAR TYPING GUARD (ALL REPORTS & FORMS)
+  // v11.326.0: GLOBAL DATE-YEAR TYPING GUARD (ALL REPORTS & FORMS)
   // Fixes Chrome <input type="date"> bug where typing the 1st digit of year (e.g. '2' -> '0002-04-10')
   // fires onchange immediately, triggers full innerHTML re-render, and kicks cursor back to 'dd' segment!
   if (!window._tkDateYearGuardInstalled) {
@@ -64065,7 +64189,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   }
 
   // 7. UNIVERSAL ANDROID & DESKTOP-SAFE EXTERNAL LINK / WHATSAPP OPENER
-  // v11.325.0 FIX: Removed self-recursion bug & fatal window.location.href fallback that replaced the CRM app window!
+  // v11.326.0 FIX: Removed self-recursion bug & fatal window.location.href fallback that replaced the CRM app window!
   window._tkOpenExt = function (url) {
     const u = String(url || '').trim();
     if (!u) return false;
@@ -64480,7 +64604,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
   }, 1500);
 
     
-// v11.325.0: Global FileReader error safety net so corrupt/unreadable files never freeze UI spinners
+// v11.326.0: Global FileReader error safety net so corrupt/unreadable files never freeze UI spinners
 (function(){
   if (typeof FileReader === 'undefined' || FileReader.prototype.__tkErrGuarded) return;
   FileReader.prototype.__tkErrGuarded = true;
@@ -64897,7 +65021,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
           'True Native Win32 Window + Embedded WebView2 (Zero Browser Window)',
           'Native Win32 Menu Bar (File/Modules/Backup/View/Help) + System Tray',
           'Single-Instance Mutex + In-Memory WebView2Loader (Zero External DLL)',
-          'Code-Signed NSIS Setup Installer (v11.325.0) + 8-Bundle RAM Server'
+          'Code-Signed NSIS Setup Installer (v11.326.0) + 8-Bundle RAM Server'
         ],
         details: [
           ['Runtime Engine', (window.__TASKOO_NATIVE_DESKTOP__ ? 'True Native Win32 + Embedded WebView2 (' + (window.__TASKOO_NATIVE_DESKTOP__.engine || 'Win32-WebView2') + ')' : 'Native Go 64-bit Win32 + Embedded WebView2')],
@@ -65083,7 +65207,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
         + '<div class="tk-pd-row"><span>Sync Mode / LB Mirrors</span><b>' + _esc(m.syncMode) + ' · ' + m.lbMirrors + ' mirrors</b></div>'
         + '<div class="tk-pd-row"><span>Pending Offline Queue</span><b>' + m.offlineQueue + ' records</b></div>'
         + '<div class="tk-pd-sec">Daily 2:00 AM IST Server Backup</div>'
-        + '<div class="tk-pd-row"><span>2:00 AM Auto-ZIP Trigger</span><b>' + (b2 && b2.enabled ? '🟢 Active' : '⏸ Inactive / Deploy v11.325.0') + '</b></div>'
+        + '<div class="tk-pd-row"><span>2:00 AM Auto-ZIP Trigger</span><b>' + (b2 && b2.enabled ? '🟢 Active' : '⏸ Inactive / Deploy v11.326.0') + '</b></div>'
         + (b2 && b2.lastAt ? '<div class="tk-pd-row"><span>Last 2 AM Backup</span><b>' + _esc(b2.lastAt) + ' (' + (b2.lastTotalRows || 0) + ' rows)</b></div>' : '')
         + '<div class="pt-2 flex gap-2">'
         + '  <button type="button" onclick="_tkClosePerfModal();_tkRunPlatformPerfDiag();" class="btn !h-9 flex-1 text-xs font-bold" style="background:#0ea5e9;color:#fff;border:0;">🔄 Re-Ping Cloud</button>'
@@ -65325,7 +65449,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
     }
     try {
       var r = await window.apiCall('get_daily_2am_atoz_zip_status', {}, 15000);
-      if (!r || !r.ok) { box.innerHTML = '<div class="text-xs opacity-70">Deploy latest Code_v11.325.0.gs to activate Daily 2:00 AM IST A-to-Z ZIP Backup.</div>'; return; }
+      if (!r || !r.ok) { box.innerHTML = '<div class="text-xs opacity-70">Deploy latest Code_v11.326.0.gs to activate Daily 2:00 AM IST A-to-Z ZIP Backup.</div>'; return; }
       var badge = r.enabled
         ? '<span style="background:#10b981;color:#052e16;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;">🟢 ACTIVE · 2:00 AM IST</span>'
         : '<span style="background:#f59e0b;color:#451a03;font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;">⏸ PAUSED</span>';
@@ -65411,7 +65535,7 @@ html[data-theme="light"] .text-slate-300 { color: #334155 !important; }
 </script>
 
 
-<!-- === v11.325.0 THEME STUDIO (5 LIVE LOGIN THEMES + 13 UI/UX/FX PACKS) + NOVA LIGHT WHATSAPP CHAT === -->
+<!-- === v11.326.0 THEME STUDIO (5 LIVE LOGIN THEMES + 13 UI/UX/FX PACKS) + NOVA LIGHT WHATSAPP CHAT === -->
 <style id="tk-v112580-style">
 /* ====== 1. NOVA LIGHT WHATSAPP CHAT (Reel #14 @pixelift.studio — Light Default + 15 Smooth Animations) ====== */
 .wa-shell {
@@ -65938,7 +66062,7 @@ html[data-tk-fx-modals="on"] [role="dialog"] {
     container.innerHTML = `
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
         <div>
-          <div style="font-size:11px;font-weight:800;color:#6366f1;letter-spacing:0.06em;text-transform:uppercase;">v11.325.0 Interactive Studio</div>
+          <div style="font-size:11px;font-weight:800;color:#6366f1;letter-spacing:0.06em;text-transform:uppercase;">v11.326.0 Interactive Studio</div>
           <div style="font-size:16px;font-weight:800;color:var(--ink,#0f172a);">✨ Login Page Themes &amp; UI/UX/FX Motion Studio</div>
           <div style="font-size:12px;color:var(--muted,#64748b);">Live preview &amp; 1-click apply for 5 Login Designs + 13 UI/UX/FX Micro-Interaction Packs</div>
         </div>
@@ -66164,7 +66288,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 
 
-<!-- === v11.325.0 CLEAN TAB-INTEGRATED THEME STUDIO (LOGIN TAB + ANIMATIONS TAB) + MINIMALIST NOTIFICATIONS FX === -->
+<!-- === v11.326.0 CLEAN TAB-INTEGRATED THEME STUDIO (LOGIN TAB + ANIMATIONS TAB) + MINIMALIST NOTIFICATIONS FX === -->
 <style id="tk-v112600-style">
 /* Minimalist Notifications Modal UI + Smooth FX */
 .tk-notif-list {
@@ -66415,7 +66539,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 
 <style id="tk-v112600-smart-minimal">
-/* === v11.325.0 NOTIFICATIONS-ONLY SMALL FONT & ULTRA-MINIMALIST SMART LOOK === */
+/* === v11.326.0 NOTIFICATIONS-ONLY SMALL FONT & ULTRA-MINIMALIST SMART LOOK === */
 .tk-notif-list {
   gap: 6px !important;
 }
@@ -66468,7 +66592,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 <script>
 // ============================================================================
-// v11.325.0: CLOUD BACKUP & LAYOUT STATUS REPORT MODULE
+// v11.326.0: CLOUD BACKUP & LAYOUT STATUS REPORT MODULE
 // Shows EXACTLY where every Layout, Setting, Field Schema, Form & Report Format
 // is backed up (Google Drive Master JSON, Form Layouts Folder, Google Sheet Tabs,
 // Daily 2:00 AM Backup) with direct clickable links, live verification & 1-click actions.
@@ -66505,7 +66629,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
         S.error = '';
         S.lastCheckedLocal = (typeof getNowFormatted === 'function') ? getNowFormatted() : new Date().toLocaleString();
       } else {
-        S.error = (res && res.error) ? String(res.error) : 'Cloud status fetch failed. Latest Code_v11.325.0.gs deploy karein.';
+        S.error = (res && res.error) ? String(res.error) : 'Cloud status fetch failed. Latest Code_v11.326.0.gs deploy karein.';
       }
     } catch (e) {
       S.error = 'Cloud check error: ' + (e && e.message ? e.message : String(e));
@@ -66803,7 +66927,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 
 
 <script id="taskoo-v112850-permanent-browser-autoupdate">
-// v11.325.0: PERMANENT BROWSER CACHE-BUSTING & AUTO-UPDATE ENGINE (Web / GitHub Pages / PWA)
+// v11.326.0: PERMANENT BROWSER CACHE-BUSTING & AUTO-UPDATE ENGINE (Web / GitHub Pages / PWA)
 (function () {
   if (window._tkBrowserAutoUpdateInstalled) return;
   window._tkBrowserAutoUpdateInstalled = true;
@@ -67874,7 +67998,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
         deviceType: dev.deviceType,
         deviceInfo: dev.deviceInfo,
         deviceId: dev.deviceId,
-        appVersion: 'v11.325.0',
+        appVersion: 'v11.326.0',
         module: String(mod),
         sheet: String(sheet),
         errorMessage: cleanMsg.slice(0, 600),
@@ -68379,7 +68503,7 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
     try {
       const r = await window.apiCall('get_onedrive_backup_status', {}, 15000);
       if (!r || !r.ok) {
-        box.innerHTML = '<span style="color:#f59e0b;font-weight:700;">ℹ️ Latest Code_v11.325.0.gs deploy karein OneDrive 1:00 PM Auto-Backup ke liye.</span>';
+        box.innerHTML = '<span style="color:#f59e0b;font-weight:700;">ℹ️ Latest Code_v11.326.0.gs deploy karein OneDrive 1:00 PM Auto-Backup ke liye.</span>';
         return;
       }
       window._odState.loaded = true;
@@ -70162,5 +70286,270 @@ html body .wa-shell[class*="wat-"] .wa-list::-webkit-scrollbar-thumb {
 })();
 </script>
 
+
+<script id="tk-github-live-upload-v113260">
+(function() {
+  'use strict';
+  if (window.__tkGhLiveInit) return;
+  window.__tkGhLiveInit = true;
+
+  const PAT_KEY = 'taskoo_gh_pat_local_v1'; // Stored ONLY on this device — NEVER pushed to shared Cloud sheet
+
+  function getGhCfg() {
+    const fs = (typeof state === 'object' && state && state.formSettings) || {};
+    const c = fs.githubConfig || {};
+    let tok = '';
+    try { tok = localStorage.getItem(PAT_KEY) || ''; } catch (_) {}
+    return {
+      owner: String(c.owner || '').trim(),
+      repo: String(c.repo || '').trim(),
+      branch: String(c.branch || 'main').trim() || 'main',
+      pathPrefix: String(c.pathPrefix || '').trim().replace(/^\/+|\/+$/g, ''),
+      pagesUrl: String(c.pagesUrl || '').trim(),
+      token: tok
+    };
+  }
+
+  function buildPagesUrl(cfg) {
+    if (cfg.pagesUrl) return cfg.pagesUrl;
+    if (!cfg.owner || !cfg.repo) return '';
+    return `https://${cfg.owner}.github.io/${cfg.repo}/`;
+  }
+
+  function ghHeaders(tok) {
+    const h = { 'Accept': 'application/vnd.github+json' };
+    if (tok) h['Authorization'] = 'Bearer ' + tok;
+    return h;
+  }
+
+  function b64FromBytes(uint8) {
+    let bin = '';
+    const chunk = 0x8000;
+    for (let i = 0; i < uint8.length; i += chunk) {
+      bin += String.fromCharCode.apply(null, uint8.subarray(i, i + chunk));
+    }
+    return btoa(bin);
+  }
+
+  function ghLog(msg, color) {
+    const box = document.getElementById('tk-gh-log');
+    if (!box) return;
+    const row = document.createElement('div');
+    row.style.color = color || '#cbd5e1';
+    row.style.marginBottom = '3px';
+    row.textContent = `[${new Date().toLocaleTimeString()}] ${msg}`;
+    box.appendChild(row);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  window.tkOpenGithubLiveModal = function() {
+    if (typeof isAdmin === 'function' && !isAdmin()) {
+      if (typeof showToast === 'function') showToast('Sirf Admin hi GitHub Live Upload access kar sakta hai.', 'warn');
+      return;
+    }
+    const old = document.getElementById('tk-gh-live-modal');
+    if (old) old.remove();
+    const cfg = getGhCfg();
+    const liveUrl = buildPagesUrl(cfg);
+
+    const wrap = document.createElement('div');
+    wrap.id = 'tk-gh-live-modal';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;';
+    wrap.innerHTML = `
+      <div style="width:min(680px,96vw);max-height:92vh;overflow-y:auto;background:var(--surface,#0f172a);color:var(--text,#f8fafc);border:1px solid rgba(99,102,241,.4);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.5);padding:18px 20px;font-family:inherit;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+          <div>
+            <h3 style="margin:0;font-size:16px;font-weight:800;">GitHub Direct Live Upload</h3>
+            <p style="margin:2px 0 0;font-size:11px;opacity:.75;">App ke andar se seedha GitHub repo par files upload & live deploy karein</p>
+          </div>
+          <button type="button" onclick="document.getElementById('tk-gh-live-modal')?.remove()" style="background:transparent;border:1px solid rgba(148,163,184,.35);color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px;">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">GitHub Username / Owner *</label>
+            <input id="tk-gh-owner" value="${String(cfg.owner).replace(/"/g,'&quot;')}" placeholder="e.g. ambikaoverseas" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:13px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Repository Name *</label>
+            <input id="tk-gh-repo" value="${String(cfg.repo).replace(/"/g,'&quot;')}" placeholder="e.g. taskoo-crm" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:13px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Branch</label>
+            <input id="tk-gh-branch" value="${String(cfg.branch).replace(/"/g,'&quot;')}" placeholder="main" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:13px;" />
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">Folder Prefix (Optional)</label>
+            <input id="tk-gh-prefix" value="${String(cfg.pathPrefix).replace(/"/g,'&quot;')}" placeholder="blank = root" style="width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:13px;" />
+          </div>
+        </div>
+
+        <div style="margin-bottom:10px;">
+          <label style="display:block;font-size:11px;font-weight:700;margin-bottom:4px;">GitHub Personal Access Token (Device-Only, Safe) *</label>
+          <div style="display:flex;gap:6px;">
+            <input id="tk-gh-token" type="password" value="${String(cfg.token).replace(/"/g,'&quot;')}" placeholder="ghp_... ya github_pat_..." style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:13px;" />
+            <button type="button" onclick="const el=document.getElementById('tk-gh-token');el.type=el.type==='password'?'text':'password';" style="padding:0 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:transparent;color:inherit;cursor:pointer;font-size:12px;">👁</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <button type="button" onclick="window.tkSaveGithubLiveCfg()" style="background:#4f46e5;color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:800;font-size:12px;cursor:pointer;">Save</button>
+          <button type="button" onclick="document.getElementById('tk-gh-live-modal')?.remove()" style="background:transparent;color:inherit;border:1px solid rgba(148,163,184,.4);border-radius:10px;padding:8px 16px;font-weight:700;font-size:12px;cursor:pointer;">Cancel</button>
+          <button type="button" onclick="window.tkTestGithubLiveConn()" style="background:rgba(16,185,129,.16);color:#10b981;border:1px solid rgba(16,185,129,.45);border-radius:10px;padding:8px 14px;font-weight:700;font-size:12px;cursor:pointer;">Test Connection</button>
+          ${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;padding:8px 12px;border-radius:10px;border:1px solid rgba(56,189,248,.4);color:#38bdf8;font-size:12px;font-weight:700;text-decoration:none;">Open Live Site ↗</a>` : ''}
+        </div>
+
+        <div style="border-top:1px solid rgba(148,163,184,.2);padding-top:12px;">
+          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:6px;">Select Files to Upload Live (index.html, sw.js, version.json, etc.)</label>
+          <input id="tk-gh-files" type="file" multiple style="width:100%;font-size:12px;margin-bottom:8px;" />
+          <input id="tk-gh-msg" value="Live deploy v${typeof APP_VERSION !== 'undefined' ? APP_VERSION : '11.326.0'} from TASKOO CRM" placeholder="Commit message" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);background:rgba(15,23,42,.35);color:inherit;font-size:12px;margin-bottom:8px;" />
+          <button type="button" onclick="window.tkUploadFilesToGithubLive()" style="width:100%;background:#059669;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer;">⬆ Upload & Make Live on GitHub</button>
+        </div>
+
+        <div id="tk-gh-log" style="margin-top:10px;background:#020617;border:1px solid rgba(148,163,184,.25);border-radius:10px;padding:8px 10px;max-height:140px;overflow-y:auto;font-family:monospace;font-size:11px;line-height:1.45;color:#94a3b8;">Ready. Token sirf is device me save hota hai (Cloud sheet me share nahi hota).</div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  };
+
+  window.tkSaveGithubLiveCfg = function() {
+    const owner = (document.getElementById('tk-gh-owner')?.value || '').trim();
+    const repo = (document.getElementById('tk-gh-repo')?.value || '').trim();
+    const branch = (document.getElementById('tk-gh-branch')?.value || 'main').trim() || 'main';
+    const pathPrefix = (document.getElementById('tk-gh-prefix')?.value || '').trim().replace(/^\/+|\/+$/g, '');
+    const token = (document.getElementById('tk-gh-token')?.value || '').trim();
+    if (!owner || !repo) {
+      ghLog('Owner aur Repository Name dono zaroori hain.', '#f87171');
+      if (typeof showToast === 'function') showToast('Owner aur Repository Name daalein.', 'error');
+      return false;
+    }
+    try {
+      if (token) localStorage.setItem(PAT_KEY, token);
+      else localStorage.removeItem(PAT_KEY);
+    } catch (_) {}
+    if (window.state) {
+      state.formSettings = state.formSettings || {};
+      state.formSettings.githubConfig = { owner, repo, branch, pathPrefix, pagesUrl: `https://${owner}.github.io/${repo}/`, updatedAt: Date.now() };
+      if (typeof saveState === 'function') saveState();
+      if (typeof isCloud === 'function' && isCloud() && typeof enqueueSettingSafe_ === 'function') {
+        enqueueSettingSafe_('formSettings', state.formSettings, (typeof nowIso === 'function' ? nowIso() : new Date().toISOString()));
+      }
+    }
+    ghLog(`Saved: ${owner}/${repo} (${branch})`, '#34d399');
+    if (typeof showToast === 'function') showToast('✅ GitHub Live Upload settings saved!', 'success');
+    return true;
+  };
+
+  window.tkTestGithubLiveConn = async function() {
+    if (!window.tkSaveGithubLiveCfg()) return;
+    const cfg = getGhCfg();
+    ghLog(`Checking ${cfg.owner}/${cfg.repo}...`, '#38bdf8');
+    try {
+      const r = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, { headers: ghHeaders(cfg.token) });
+      const d = await r.json();
+      if (!r.ok) {
+        ghLog(`Error ${r.status}: ${d.message || 'Connection failed'}`, '#f87171');
+        return;
+      }
+      ghLog(`Connected! Repo: ${d.full_name} • Default branch: ${d.default_branch} • Push access: ${d.permissions && d.permissions.push ? 'YES' : 'CHECK TOKEN'}`, '#34d399');
+    } catch (e) {
+      ghLog(`Network error: ${e.message || e}`, '#f87171');
+    }
+  };
+
+  window.tkUploadFilesToGithubLive = async function() {
+    if (!window.tkSaveGithubLiveCfg()) return;
+    const cfg = getGhCfg();
+    if (!cfg.token) {
+      ghLog('GitHub Personal Access Token daalna zaroori hai.', '#f87171');
+      return;
+    }
+    const fi = document.getElementById('tk-gh-files');
+    const files = fi && fi.files ? Array.from(fi.files) : [];
+    if (!files.length) {
+      ghLog('Upload ke liye kam se kam 1 file select karein (e.g. index.html, sw.js, version.json).', '#fbbf24');
+      return;
+    }
+    const msg = (document.getElementById('tk-gh-msg')?.value || 'Live update from TASKOO CRM').trim();
+    let okCount = 0;
+    for (const file of files) {
+      const remotePath = (cfg.pathPrefix ? cfg.pathPrefix + '/' : '') + file.name;
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${remotePath.split('/').map(encodeURIComponent).join('/')}`;
+      ghLog(`Uploading ${remotePath} (${Math.round(file.size/1024)} KB)...`, '#38bdf8');
+      try {
+        let sha = '';
+        const getR = await fetch(`${apiUrl}?ref=${encodeURIComponent(cfg.branch)}`, { headers: ghHeaders(cfg.token) });
+        if (getR.ok) {
+          const gd = await getR.json();
+          if (gd && gd.sha) sha = gd.sha;
+        }
+        const buf = new Uint8Array(await file.arrayBuffer());
+        const b64 = b64FromBytes(buf);
+        const body = { message: msg, content: b64, branch: cfg.branch };
+        if (sha) body.sha = sha;
+        const putR = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: Object.assign({ 'Content-Type': 'application/json' }, ghHeaders(cfg.token)),
+          body: JSON.stringify(body)
+        });
+        const pd = await putR.json();
+        if (!putR.ok) {
+          ghLog(`FAILED ${remotePath}: ${putR.status} ${pd.message || ''}`, '#f87171');
+        } else {
+          okCount++;
+          ghLog(`LIVE OK: ${remotePath} (commit ${(pd.commit && pd.commit.sha || '').slice(0,7)})`, '#34d399');
+        }
+      } catch (e) {
+        ghLog(`ERROR ${remotePath}: ${e.message || e}`, '#f87171');
+      }
+    }
+    if (okCount === files.length) {
+      const liveUrl = buildPagesUrl(cfg);
+      ghLog(`Done! ${okCount}/${files.length} files uploaded. Live in ~30-60s at: ${liveUrl}`, '#4ade80');
+      if (typeof showToast === 'function') showToast(`✅ ${okCount} file(s) GitHub par LIVE upload ho gayi!`, 'success', 6000);
+    }
+  };
+
+  // Inject quick launcher button in Settings -> Look/Appearance & App Health screen
+  function injectGhLauncher() {
+    try {
+      if (typeof isAdmin === 'function' && !isAdmin()) return;
+      const mount = document.getElementById('taskoo-look-premium-mount');
+      if (mount && !document.getElementById('tk-gh-open-btn')) {
+        const b = document.createElement('button');
+        b.id = 'tk-gh-open-btn';
+        b.type = 'button';
+        b.onclick = window.tkOpenGithubLiveModal;
+        b.className = 'btn !h-8 text-xs font-bold';
+        b.style.cssText = 'margin-top:8px;background:#059669;color:#fff;border:0;border-radius:8px;padding:0 12px;cursor:pointer;';
+        b.textContent = '⬆ GitHub Direct Live Upload Settings';
+        mount.appendChild(b);
+      }
+      // Also attach compact pill in top Settings header if visible
+      const sb = document.querySelector('#main-content[data-module="app-health"] .glass-card, #main-content[data-module="settings"] .glass-card');
+      if (sb && !document.getElementById('tk-gh-hdr-btn')) {
+        const a = document.createElement('button');
+        a.id = 'tk-gh-hdr-btn';
+        a.type = 'button';
+        a.onclick = window.tkOpenGithubLiveModal;
+        a.style.cssText = 'margin:6px 0 0;background:#059669;color:#fff;border:0;border-radius:8px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer;';
+        a.textContent = '⬆ GitHub Live Upload';
+        sb.appendChild(a);
+      }
+    } catch (_) {}
+  }
+  const _origRCM = window.renderCurrentModule;
+  if (typeof _origRCM === 'function' && !_origRCM.__tkGhWrapped) {
+    const w = function() {
+      const r = _origRCM.apply(this, arguments);
+      setTimeout(injectGhLauncher, 80);
+      return r;
+    };
+    w.__tkGhWrapped = true;
+    window.renderCurrentModule = w;
+  }
+  setTimeout(injectGhLauncher, 1200);
+})();
+</script>
 </body>
 </html>

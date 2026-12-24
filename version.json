@@ -1,8 +1,8 @@
 {
-  "version": "11.325.0",
-  "releasedAt": "2026-12-24",
+  "version": "11.326.0",
   "appName": "TASKOO CRM",
-  "notes": "v11.325.0: Permanent fix for Windows Desktop EXE stale-version cache \u2014 automatically disables & self-unregisters Service Worker on 127.0.0.1 localhost, clears ChromeProfile CacheStorage on version change, and cleanly closes TASKOO CRM ChromeProfile windows during setup.",
-  "buildDate": "2026-12-24",
-  "updatedAt": "2026-12-24T08:00:59Z"
+  "company": "Ambika Overseas Pvt Ltd",
+  "releaseDate": "2026-12-24",
+  "minCodeVersion": "11.326.0",
+  "notes": "Multi-GB IndexedDB Storage Upgrade + localStorage Quota Bug Fix + Unified Cloud Theme/Layout Sync + GitHub Direct Live Upload Settings Form"
 }
