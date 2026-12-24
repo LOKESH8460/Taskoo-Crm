@@ -1,18 +1,40 @@
-// TASKOO CRM v11.167.0 — Offline & Push Notification Service Worker (Web / iPhone PWA)
-const CACHE_NAME = 'taskoo-crm-v11.167.0-sc-app';
+// TASKOO CRM Service Worker v11.325.0 — 2G/3G Timeout + Safe Offline Fallback
+const CACHE_NAME = 'taskoo-crm-v11.325.0-app';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './version.json',
   './manifest.webmanifest',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './manifest.json',
+  './vendor/tailwind.css',
+  './vendor/lucide.min.js',
+  './vendor/chart.umd.js'
 ];
+
+function fetchWithTimeout(req, ms) {
+  if (typeof AbortController === 'undefined') return fetch(req, { cache: 'no-store' });
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms || 4000);
+  return fetch(req, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(t));
+}
+
+function offlineFallbackResponse() {
+  return new Response('Offline — please check your internet connection and retry.', {
+    status: 503,
+    statusText: 'Service Unavailable',
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => Promise.all(
-        CORE_ASSETS.map((url) => cache.add(url).catch(() => {}))
+        CORE_ASSETS.map((url) =>
+          fetch(url, { cache: 'no-store' })
+            .then((r) => (r && r.ok) ? cache.put(url, r) : null)
+            .catch(() => null)
+        )
       ))
       .then(() => self.skipWaiting())
   );
@@ -21,64 +43,55 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME && /-app$/.test(k)).map((k) => caches.delete(k))
-      ))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Never intercept cross-origin API calls (Google Apps Script, Drive, etc.)
   if (url.origin !== self.location.origin) return;
 
-  // Network-first for HTML documents so updates arrive immediately, offline cache fallback
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname === '/') {
+  if (url.pathname.endsWith('/version.json') || url.pathname.endsWith('version.json')) {
     event.respondWith(
-      fetch(req)
+      fetchWithTimeout(req, 4000)
+        .catch(() => caches.match(req))
+        .then((r) => r || offlineFallbackResponse())
+    );
+    return;
+  }
+
+  if (req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('.html')) {
+    event.respondWith(
+      fetchWithTimeout(req, 4500)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && res.type === 'basic') {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
+        .catch(() => caches.match('./index.html').then((r) => r || offlineFallbackResponse()))
     );
     return;
   }
 
-  // Cache-first with background refresh for static assets (vendor JS/CSS, icons, manifest)
   event.respondWith(
     caches.match(req).then((cached) => {
       const net = fetch(req).then((res) => {
-        if (res && res.ok) {
+        if (res && res.ok && res.type === 'basic') {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
         }
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached || offlineFallbackResponse());
       return cached || net;
-    })
-  );
-});
-
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const moduleId = (event.notification && event.notification.data && event.notification.data.moduleId) || 'home';
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      for (const client of clients) {
-        if ('focus' in client) {
-          client.focus();
-          try { client.postMessage({ type: 'NAVIGATE', moduleId }); } catch (_) {}
-          return;
-        }
-      }
-      if (self.clients.openWindow) return self.clients.openWindow('./index.html');
     })
   );
 });
