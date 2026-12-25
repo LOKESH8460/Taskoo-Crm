@@ -1,5 +1,5 @@
-// TASKOO CRM Service Worker v11.330.0 — 2G/3G Timeout + Safe Offline Fallback
-const CACHE_NAME = 'taskoo-crm-v11.330.0-app';
+// TASKOO CRM Service Worker v11.359.0 — 2G/3G Timeout + Safe Offline Fallback
+const CACHE_NAME = 'taskoo-crm-v11.359.0-app';
 const CORE_ASSETS = [
   './',
   './index.html',
