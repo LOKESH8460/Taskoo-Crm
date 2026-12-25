@@ -1,0 +1,24 @@
+TASKOO CRM v11.359.0 — Release Notes
+========================================
+Date: 2026-12-25
+Company: Ambika Overseas Pvt Ltd (Surat, Gujarat)
+
+1. Windows Desktop EXE Launch Fix (TASKOOCRM.exe & Setup Installer)
+   - Fixed silent immediate exit when Chrome or Edge already has a background process open on ChromeProfile:
+     the launcher now detects fast browser delegation (< 8s) and keeps the local HTTP server (127.0.0.1:47891)
+     alive automatically using a lightweight 25-second window heartbeat.
+   - Added single-instance handoff on port 47891: clicking TASKOO CRM again while already running opens a new
+     window directly on the running instance (preserving localStorage/IndexedDB origin), and upgrading from an
+     older version cleanly shuts down the older instance via /__shutdown.
+   - Added multi-browser fallback chain: Chrome (64/32/User) -> Microsoft Edge -> Brave -> Windows default
+     browser (rundll32 / explorer.exe) if a browser fails to open the page.
+   - Added --no-first-run --no-default-browser-check --disable-background-mode flags and stale lockfile cleanup.
+   - Updated launcher appVersion to 11.359.0 so HTTP/Service Worker caches clear automatically on upgrade.
+   - Added automatic %LOCALAPPDATA%\TASKOOCRM\launch.log for instant launch diagnostics.
+
+2. Includes All Prior v11.353.0 - v11.358.0 Fixes
+   - Post-login data persistence & Turbo 304 auto-recovery (v11.358.0)
+   - Deep Forensic Bug Scanner & Cloud Audit (11 engines, 4 tabs) + isAdmin_ fix (v11.357.0)
+   - GR Report & Multi-Module visibility for CRM / HOD roles (v11.356.0)
+   - Full Bulk Upload History & Review details (v11.354.0)
+   - Clean Data & Numbering for all 38 forms & Master Cloud JSON Backup fix (v11.353.0)
