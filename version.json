@@ -1,8 +1,13 @@
 {
-  "version": "11.330.0",
+  "version": "11.359.0",
   "appName": "TASKOO CRM",
   "company": "Ambika Overseas Pvt Ltd",
   "releaseDate": "2026-12-24",
   "minCodeVersion": "11.327.0",
-  "notes": "Fixed iOS Safari/PWA full-screen viewport cutoff, right-edge overflow, and bottom navigation safe-area clipping."
+  "notes": "v11.358.0: Fixed critical post-login data wipe bug on user switch (removed setInterval wipe, added logout cleanup & pullFromServer auto-recovery when local lists are 0 with stale dataVer) and added all 41 tables to App vs Sheet count monitor.",
+  "versionCode": 113410,
+  "releasedAt": "2026-12-25",
+  "released": "2026-12-25",
+  "build": 113590,
+  "releaseNotes": "v11.359.0: Fixed Windows Desktop EXE not opening / silent exit bug \u2014 added single-instance handoff on port 47891, automatic keep-alive heartbeat server when Chrome/Edge delegates to an existing process, multi-browser fallback (Chrome -> Edge -> Brave -> Windows default browser), stale lockfile cleanup, synced launcher version cache clear, and diagnostic launch.log."
 }
