@@ -1,13 +1,13 @@
 {
-  "version": "11.359.0",
+  "version": "11.382.17",
   "appName": "TASKOO CRM",
   "company": "Ambika Overseas Pvt Ltd",
   "releaseDate": "2026-12-24",
   "minCodeVersion": "11.327.0",
-  "notes": "v11.358.0: Fixed critical post-login data wipe bug on user switch (removed setInterval wipe, added logout cleanup & pullFromServer auto-recovery when local lists are 0 with stale dataVer) and added all 41 tables to App vs Sheet count monitor.",
+  "notes": "v11.382.17: Added Top Customers Overview section on Dashboard with 4 live filtered leaderboards \u2014 Top Sales Customers, Top Calling Customers, Top Visits Customers, and Top CRM Call Customers \u2014 with Top 5/10/20 toggle, City column, clickable Party Profile drill-down, and Excel export.",
   "versionCode": 113410,
   "releasedAt": "2026-12-25",
-  "released": "2026-12-25",
-  "build": 113590,
-  "releaseNotes": "v11.359.0: Fixed Windows Desktop EXE not opening / silent exit bug \u2014 added single-instance handoff on port 47891, automatic keep-alive heartbeat server when Chrome/Edge delegates to an existing process, multi-browser fallback (Chrome -> Edge -> Brave -> Windows default browser), stale lockfile cleanup, synced launcher version cache clear, and diagnostic launch.log."
+  "released": "2026-12-26",
+  "build": 113630,
+  "releaseNotes": "v11.376.0: Automatic LocationCache (Lat, Lng key) Area sync into IN_Visits and OUT_Visits \u2014 fills area & geoArea in real time on every visit save and automatically propagates LocationCache area updates to all existing IN_Visits & OUT_Visits rows during updateLocations() / syncLocationCacheAreaToVisits()."
 }
